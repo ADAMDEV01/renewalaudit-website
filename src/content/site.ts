@@ -29,6 +29,9 @@ export const footerNav = {
     { label: "FAQ", href: "/faq" },
   ],
   services: [
+    { label: "Free Renewal Checklist", href: "/free-renewal-checklist" },
+    { label: "SaaS Contract Review", href: "/saas-contract-review" },
+    { label: "Vendor Renewal Review", href: "/vendor-contract-renewal-review" },
     { label: "Before You Sign", href: "/before-you-sign" },
     { label: "How It Works", href: "/how-it-works" },
     { label: "Pricing", href: "/pricing" },
