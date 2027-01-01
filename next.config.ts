@@ -1,9 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  /* Keep Next.js cache components disabled on the Cloudflare Workers runtime. */
   turbopack: {
     rules: {
       "*.css": {
