@@ -17,7 +17,7 @@ export const faq = {
     {
       question: "How do I share my contracts securely?",
       answer:
-        "After you approve the quotation, we send you a document checklist and a secure upload link. Your files never travel as open email attachments, and access is limited to the person preparing your audit.",
+        "After you approve the quotation, we agree the file-transfer method with you and provide instructions before you send anything. Do not email sensitive contracts or invoices or upload them through an unverified link. We will identify the file-sharing provider and access arrangements before you share documents.",
     },
     {
       question: "Who can see my files?",
@@ -58,7 +58,7 @@ export const faq = {
     {
       question: "How do I pay?",
       answer:
-        "After you approve the quotation, a 50% deposit starts the work and the balance is due on delivery. All prices are one-time and in USD — no subscriptions.",
+        "After you approve the written quotation, we send an invoice and confirm the available payment method before work begins. The agreed deposit and remaining balance are stated in that quotation. All prices are one-time and in USD — no subscriptions.",
       // TODO(owner): confirm accepted payment methods.
     },
     {
