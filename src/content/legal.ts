@@ -1,11 +1,9 @@
 /**
- * Privacy Policy and Terms of Service content.
- *
- * TODO(owner): both documents are DRAFTS. They cover the required topics
- * but MUST be reviewed — ideally by a lawyer — before launch. Do not
- * promise protections that are not implemented.
+ * Public-facing privacy and service terms.
+ * Operational details are deliberately limited to processes currently in use.
+ * Have local counsel review these terms and add the operator's legal identity
+ * and address before accepting paid engagements where required.
  */
-
 export type LegalSection = {
   heading: string;
   paragraphs: string[];
@@ -13,85 +11,70 @@ export type LegalSection = {
 };
 
 export const legalDraftNotice =
-  "This document is a draft provided for review. It is not legal advice and has not been reviewed by a lawyer.";
+  "RenewalAudit provides commercial document reviews, not legal advice. These terms explain the current service workflow; they do not replace advice from a qualified lawyer.";
 
 export const privacyPolicy = {
   title: "Privacy Policy",
-  lastUpdated: "Draft — pending review",
+  lastUpdated: "1 January 2027",
   sections: [
     {
-      heading: "1. Who we are",
+      heading: "1. Who operates this service",
       paragraphs: [
-        "RenewalAudit (\"we\", \"us\") provides a one-time contract and subscription audit service. This policy explains what personal data we collect, why we collect it, how it is stored and protected, and what you can ask us to do with it.",
-        // TODO(owner): add legal entity name, address, and registration details.
+        "RenewalAudit is the trading name used for an independent contract and subscription review service. For privacy questions or requests, contact admjmhh40@gmail.com. The operator's legal name and business address will be provided in the written quotation or invoice before a paid engagement is accepted.",
       ],
     },
     {
-      heading: "2. Data we collect",
-      paragraphs: [
-        "We collect only what we need to respond to you and deliver the service:",
-      ],
+      heading: "2. Information we collect",
+      paragraphs: ["Depending on how you contact us, we may collect:"],
       bullets: [
-        "Request data you submit through the request form: company name, business email, country, document types, estimated document count, preferred package, and any additional details you choose to include.",
-        "Documents you share during an engagement: contracts, subscriptions, and invoices you send us for review.",
-        "Email correspondence between you and us while we prepare your quotation and deliver your audit.",
+        "Request form information: company name, business email, country, service requested, review scope, estimated document count, selected package and any details you choose to provide.",
+        "Engagement information: contracts, subscription terms, invoices and other documents you voluntarily share after the scope and transfer method have been agreed.",
+        "Correspondence, quotations, invoices, payment confirmations and the reports we prepare.",
+        "Basic technical and security information processed by the website host and rate-limiting service, such as request metadata and IP address, to operate and protect the form.",
       ],
     },
     {
-      heading: "3. Purpose and use",
+      heading: "3. How we use information",
       paragraphs: [
-        "We use your request data to reply to your request and prepare your quotation. We use your documents only to prepare your audit deliverables. We do not sell your data, and we do not use it for marketing without your permission.",
+        "We use the information to respond to enquiries, assess scope, prepare quotations, perform the requested review, deliver results, manage payment and support follow-up questions. We do not sell personal information or use submitted contract contents for advertising. We only send marketing messages if you separately ask to receive them.",
       ],
     },
     {
-      heading: "4. Storage and protection",
+      heading: "4. Website requests and service providers",
       paragraphs: [
-        "Request data is stored with a managed database provider (Upstash) with a status record so it can be tracked through our process. Your audit documents are shared through a secure upload and are accessed only by the person preparing your audit. We limit access to the people who need it and use established providers for email delivery and hosting. No method of transmission or storage is completely secure — we cannot guarantee absolute security, but we handle your data carefully and purposefully.",
+        "The website is hosted by Vercel. Request records are stored in Upstash Redis and are configured to expire 12 months after submission. Resend is used to send request confirmations and service emails. These providers process information as needed to provide their services and under their own privacy and retention terms.",
+        "The website request form does not accept contract uploads. Before documents are shared, we will agree a file-transfer method with you and identify the provider and relevant access arrangements. Do not send confidential documents through an unverified link or ordinary email attachment. If a transfer provider has not been identified in writing, do not upload documents yet.",
       ],
     },
     {
-      heading: "5. Access",
+      heading: "5. Document confidentiality and security",
       paragraphs: [
-        "Only the auditor preparing your review works with your documents. We never ask for logins or passwords to your accounts or services — the documents you share are all we need. Administrative access to request records is limited to the service owner.",
+        "Documents are used only to prepare the agreed deliverables and are shared only with the people and providers needed to complete the engagement. We do not need, and will never ask you to provide, passwords or login credentials for your vendor accounts. No online transmission or storage method is risk-free; we cannot promise absolute security.",
+        "The document transfer method and document deletion schedule will be confirmed in writing before you share files. Our service target is to delete working copies within 30 days after delivery, subject to any legal, accounting or dispute-related retention requirement that applies.",
       ],
     },
     {
-      heading: "6. Retention and deletion",
+      heading: "6. Retention",
       paragraphs: [
-        "We keep request data for up to 12 months after our last contact so we can follow up on your request. Audit documents are deleted within 30 days of delivering your results. You can request deletion of everything we hold about you at any time by email — we will confirm once done.",
-        // TODO(owner): confirm the retention periods above.
+        "Website request records are configured for automatic deletion after 12 months. Email correspondence and invoices may remain in the relevant mail or accounting systems for as long as needed to manage the engagement and meet applicable legal obligations. Working copies of review documents are targeted for deletion within 30 days after delivery, as described above. You may ask us to delete information earlier; we will explain any information we must retain.",
       ],
     },
     {
-      heading: "7. Third parties",
+      heading: "7. Your choices and rights",
       paragraphs: [
-        "We rely on a small number of providers to operate the service. Your data is shared with them only as needed to run it:",
-      ],
-      bullets: [
-        "Vercel — hosts this website.",
-        "Resend — sends and receives the emails related to your request and engagement.",
-        "Upstash — stores your request record (status, contact details, scope) so nothing is lost if email delivery fails.",
-        "A secure file-sharing provider — used for document upload during an engagement.",
-        // TODO(owner): confirm the file-transfer provider and name it here.
+        "You may ask us to access, correct or delete personal information associated with your request, subject to applicable law and legitimate record-keeping requirements. Email admjmhh40@gmail.com and include your request reference if you have one. We may need to verify that you are authorized to make the request.",
       ],
     },
     {
-      heading: "8. Your choices",
+      heading: "8. International processing",
       paragraphs: [
-        "You can ask us to access, correct, or delete your personal data at any time by emailing us with your reference number. We respond to such requests within a reasonable period.",
+        "The service is intended for business clients in multiple countries. Website, email and storage providers may process information in countries other than yours. By submitting a request, you understand that the named service providers may process the information as described in their own terms. We will identify the document-transfer provider before you share contract files.",
       ],
     },
     {
-      heading: "9. Changes to this policy",
+      heading: "9. Changes and contact",
       paragraphs: [
-        "If we change this policy, we will update this page and the \"last updated\" date.",
-      ],
-    },
-    {
-      heading: "10. Contact",
-      paragraphs: [
-        "Questions about privacy? Email us and we will get back to you.",
-        // TODO(owner): add the real contact email and legal entity details.
+        "We may update this policy as the service or its providers change. The latest version and update date will appear on this page. Privacy questions and requests: admjmhh40@gmail.com.",
       ],
     },
   ] satisfies LegalSection[],
@@ -99,82 +82,75 @@ export const privacyPolicy = {
 
 export const termsOfService = {
   title: "Terms of Service",
-  lastUpdated: "Draft — pending review",
+  lastUpdated: "1 January 2027",
   sections: [
     {
-      heading: "1. The service and its scope",
+      heading: "1. The service",
       paragraphs: [
-        "RenewalAudit provides a one-time document review and organization service. Based on the documents you provide, we prepare deliverables according to the package you choose — such as a contract register, a renewal and cancellation report, a calendar file, and an action list. This is a service, not software: you receive ready-to-use files, and there are no accounts or ongoing subscriptions.",
+        "RenewalAudit provides one-time commercial reviews of contracts, subscriptions and renewal arrangements. Depending on the written scope, deliverables may include a contract register, renewal and cancellation dates, price-change checks, source-referenced findings, a calendar file, an action list and suggested supplier correspondence.",
+        "Before You Sign is a separate pre-signature commercial review priced at $49 for one standard contract, subject to confirmation that the document is within the service's scope. We will quote separately before starting if the document is unusually long, complex, non-English or otherwise outside the stated scope.",
       ],
     },
     {
-      heading: "2. Not legal or financial advice",
+      heading: "2. No legal, accounting or financial advice",
       paragraphs: [
-        "Our audit organizes and summarizes information from your documents. It is not legal, accounting, tax, or financial advice, and it does not replace advice from a qualified professional. You remain responsible for decisions about your contracts and subscriptions.",
+        "The service summarizes and organizes commercial information visible in the documents you provide. It is not legal advice, a legal opinion, accounting, tax, investment or financial advice, legal representation, or a guarantee that a contract is enforceable or that a supplier will accept a requested change. We do not replace a qualified lawyer. Have a lawyer review legally complex clauses or material commitments before signing.",
       ],
     },
     {
-      heading: "3. Client responsibilities",
+      heading: "3. Scope and client responsibilities",
       paragraphs: [
-        "You confirm that the documents you share are accurate and that you are authorized to share them; that you will verify items we mark as unconfirmed before making decisions; and that you act on deadlines and notices described in the results — we do not act on your behalf.",
+        "The written quotation or service confirmation defines the documents, deliverables, price and timeline. You are responsible for providing complete and legible documents, confirming that you are authorized to share them, and checking important dates and decisions against the original agreement. We will identify unclear or missing information rather than assume it.",
+        "Do not send passwords, account credentials, payment-card details or information you are not authorized to disclose. Do not upload documents until we have confirmed the transfer method and instructions in writing.",
       ],
     },
     {
-      heading: "4. Our responsibilities",
+      heading: "4. Price, quotation and payment",
       paragraphs: [
-        "We review the documents within the agreed scope, reference key data points to their sources, clearly mark anything unconfirmed, deliver within the agreed timeline, keep your documents confidential, and delete them according to our retention policy after delivery.",
+        "Submitting a request is free and does not create an obligation to purchase. We confirm scope and price in writing before paid work begins. Renewal Audit package prices are one-time USD prices shown on the pricing page. Before You Sign is $49 per standard contract, subject to scope confirmation.",
+        "For Renewal Audit engagements, the usual payment schedule is a 50% deposit after written quotation approval and the remaining balance on delivery, unless the quotation states otherwise. Before You Sign payment timing and any required payment method will be stated in the written confirmation. Payment instructions are provided by invoice or direct written communication; the website does not currently take online payments. No work starts until the scope and payment terms are accepted.",
+        "If additional work is needed, we pause and obtain your written approval of any additional fee before proceeding. Cancellation, refund treatment and any applicable transaction charges will be stated in the quotation before payment. Nothing in these terms removes mandatory consumer or business rights that apply under relevant law.",
       ],
     },
     {
-      heading: "5. Payment and deposit",
+      heading: "5. Timing, delivery and corrections",
       paragraphs: [
-        "After your request, we confirm the scope and send a fixed quotation by email. Work begins after you approve the quotation and pay a 50% deposit; the remaining balance is due on delivery. All prices are one-time and in US dollars. If a document requires unusual effort, any additional fee is quoted and approved by you before work starts.",
-        // TODO(owner): confirm payment methods, invoicing details, deposit
-        // and balance terms, and refund conditions.
+        "The usual target for a Renewal Audit is three business days after all required documents have been received and confirmed complete. Actual timing depends on volume and complexity and will be confirmed in the quotation. Before You Sign timing is confirmed when the scope is accepted.",
+        "If a delivered report contains a factual transcription or calculation error attributable to us, tell us by email and we will correct it without an additional review fee. New documents, changed scope or new analysis are quoted separately.",
       ],
     },
     {
-      heading: "6. Delivery and revisions",
+      heading: "6. Confidentiality and document handling",
       paragraphs: [
-        "Your target turnaround is 3 business days after we receive all required files, depending on volume and complexity. If delays occur, we inform you by email. Corrections to your delivered results (mistakes on our side) are fixed free of charge. Additional review of new documents is quoted separately as a follow-up audit.",
-        // TODO(owner): confirm the revision policy wording.
+        "We use documents only for the agreed engagement and limit access to those who need them to prepare and deliver the work. The transfer provider, method and deletion schedule will be identified in writing before files are shared. Our target is to delete working copies within 30 days after delivery, except where applicable law or a genuine dispute requires retention.",
       ],
     },
     {
-      heading: "7. File handling and confidentiality",
-      paragraphs: [
-        "Documents are shared through a secure upload after quotation approval — never as open email attachments. Access is limited to the auditor preparing your review, and both parties keep the content of shared documents and the results confidential, except where disclosure is required by law.",
-      ],
-    },
-    {
-      heading: "8. What we do not do",
-      paragraphs: [
-        "To keep expectations clear:",
-      ],
+      heading: "7. What we do not do",
       bullets: [
-        "We do not cancel subscriptions or contact vendors on your behalf.",
-        "We do not negotiate contracts on your behalf.",
-        "We do not provide legal representation or advice.",
+        "We do not sign, cancel, amend or terminate contracts for you.",
+        "We do not contact suppliers or negotiate on your behalf.",
+        "We do not guarantee savings, supplier concessions, renewal outcomes or that every risk can be identified from the documents supplied.",
+        "We do not provide legal representation or professional legal opinions.",
+      ],
+      paragraphs: ["You remain responsible for deciding what to sign, renew, cancel, challenge or negotiate."],
+    },
+    {
+      heading: "8. Deliverables and intellectual property",
+      paragraphs: [
+        "Once the agreed fees have been paid, you may use the reports and working files delivered to you for your organization's internal business purposes. You may share them with your professional advisers. We retain ownership of our underlying templates, methods and general know-how. We will not publish your confidential documents or identifiable findings as marketing material without your permission.",
       ],
     },
     {
-      heading: "9. Intellectual property",
+      heading: "9. Liability and decisions",
       paragraphs: [
-        "The deliverables are prepared for your internal use. You may use and share them within your organization. We retain the right to reuse general, non-confidential learnings (never your data) to improve our service.",
+        "Our review is based on the documents and information supplied and is intended as a practical aid, not a substitute for your own verification or professional advice. To the extent permitted by applicable law, we are not responsible for supplier decisions, missed actions taken after delivery, incomplete or inaccurate source documents, or indirect and consequential losses. Any liability limit will be stated in the written quotation and will not exclude liability that cannot legally be excluded.",
       ],
     },
     {
-      heading: "10. Limitation of liability",
+      heading: "10. Changes and contact",
       paragraphs: [
-        "Our results are based solely on the documents you provide. We are not liable for decisions made based on the audit, for outcomes of renewals or cancellations, or for indirect or consequential damages. Our total liability is limited to the amount you paid for the audit.",
-        // TODO(owner): have liability limits reviewed before launch.
-      ],
-    },
-    {
-      heading: "11. Changes and contact",
-      paragraphs: [
-        "We may update these terms; the current version is always available on this page. Questions? Email us and we will get back to you.",
-        // TODO(owner): governing law and jurisdiction need a decision.
+        "The version published on this page applies to new requests unless a written service agreement says otherwise. Any engagement-specific terms in an accepted quotation take precedence for that engagement where they conflict with these general terms. Questions: admjmhh40@gmail.com.",
       ],
     },
   ] satisfies LegalSection[],
