@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/hero";
+import { BeforeYouSignPreview } from "@/components/home/before-you-sign-preview";
 import { Problem } from "@/components/home/problem";
 import { Risk } from "@/components/home/risk";
 import { Services } from "@/components/home/services";
@@ -28,15 +29,16 @@ const serviceSchema = {
     email: site.contactEmail,
   },
   areaServed: "Worldwide",
-  offers: packages
-    .filter((pkg) => pkg.price !== null)
-    .map((pkg) => ({
+  offers: [
+    { "@type": "Offer", name: "Before You Sign — pre-signature contract review", price: 49, priceCurrency: "USD", description: "One-page commercial review per contract, before signing or renewal." },
+    ...packages.filter((pkg) => pkg.price !== null).map((pkg) => ({
       "@type": "Offer",
       name: `${pkg.name} audit package (${pkg.documentLimit})`,
       price: pkg.price,
       priceCurrency: "USD",
       description: pkg.tagline,
     })),
+  ],
 };
 
 export default function Home() {
@@ -44,6 +46,7 @@ export default function Home() {
     <>
       <JsonLd data={serviceSchema} />
       <Hero />
+      <BeforeYouSignPreview />
       <Problem />
       <Risk />
       <Services />
