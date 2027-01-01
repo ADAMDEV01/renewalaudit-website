@@ -89,10 +89,10 @@ export const requestAudit = {
       title: "One last look",
       subtitle: "Check everything below — you can edit any step before submitting.",
       edit: "Edit",
-      priceLabel: "One-time price",
+      priceLabel: "Selected package (if you proceed)",
       customPrice: "Custom quotation",
       priceNote:
-        "50% deposit after you approve the quotation, balance on delivery. Nothing is charged today.",
+        "This is an indicative package selection, not a charge. Your first review of up to 2 documents is free. A paid audit starts only after you approve a written quotation.",
       summaryLabels: {
         company: "Company",
         email: "Email",
