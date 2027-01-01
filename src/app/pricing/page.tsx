@@ -147,6 +147,23 @@ export default function PricingPage() {
         </div>
       </section>
 
+      <section aria-label="Free review and negotiation support" className="pb-12">
+        <div className="mx-auto grid max-w-6xl gap-5 px-4 lg:grid-cols-2 lg:px-8">
+          <div className="rounded-xl border border-accent-dark/30 bg-accent-light/30 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-dark">Start here</p>
+            <h2 className="mt-2 text-xl font-bold text-navy">Free 2-document review</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{pricingNotes.freeReview}</p>
+            <Link href="/request-audit" className={cn(buttonVariants(), "mt-5")}>Request your free review <ArrowRight className="h-4 w-4" /></Link>
+          </div>
+          <div className="rounded-xl border border-mist bg-white p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-dark">Optional add-on</p>
+            <h2 className="mt-2 text-xl font-bold text-navy">{pricingNotes.negotiation.title}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{pricingNotes.negotiation.text}</p>
+            <p className="mt-3 text-xs text-slate-500">This is separate from the fixed-price audit packages.</p>
+          </div>
+        </div>
+      </section>
+
       {/* Comparison table */}
       <section aria-labelledby="comparison-heading" className="bg-mist/40">
         <div className="mx-auto max-w-4xl px-4 py-14 md:py-20 lg:px-8">
