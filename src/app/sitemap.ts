@@ -3,6 +3,7 @@ import { getSiteUrl } from "@/lib/site";
 
 const routes = [
   { path: "", priority: 1 },
+  { path: "/before-you-sign", priority: 0.9 },
   { path: "/how-it-works", priority: 0.8 },
   { path: "/pricing", priority: 0.9 },
   { path: "/sample-report", priority: 0.8 },
