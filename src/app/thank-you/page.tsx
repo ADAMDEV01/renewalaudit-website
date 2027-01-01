@@ -21,6 +21,7 @@ async function ReferenceBanner({
   const params = await searchParams;
   const requested = params.ref;
   const reference = Array.isArray(requested) ? requested[0] : requested;
+  const emailUnavailable = params.email === "unavailable";
 
   return (
     <div className="mt-10 rounded-xl border border-accent-dark/30 bg-accent-light/60 p-6 text-left">
@@ -31,8 +32,10 @@ async function ReferenceBanner({
         {reference ?? "—"}
       </p>
       <p className="mt-2 text-sm leading-relaxed text-slate-600">
-        Keep this number — it is how we track your request. A confirmation
-        email with the same reference is on its way to your inbox.
+        Keep this number — it is how we track your request.
+        {emailUnavailable
+          ? " Email confirmation is temporarily unavailable, but your request has been saved successfully. Contact us directly if you need to follow up."
+          : " A confirmation email with the same reference is on its way to your inbox."}
       </p>
     </div>
   );
@@ -63,8 +66,9 @@ export default function ThankYouPage({
           Thank you — your request is in.
         </h1>
         <p className="mt-5 leading-relaxed">
-          We received your request and will review the scope. Expect an email
-          with your quotation — usually within 1 business day.
+          {emailUnavailable
+            ? "We received and saved your request. Email notifications are not available yet, so please use the contact email below for follow-up."
+            : "We received your request and will review the scope. Expect an email with your quotation — usually within 1 business day."}
         </p>
 
         <Suspense fallback={<ReferenceSkeleton />}>
