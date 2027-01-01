@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "renewalaudit",
+  "name": "renewalaudit-website",
   "main": ".open-next/worker.js",
   "upload_source_maps": true,
   "compatibility_date": "2027-01-01",
