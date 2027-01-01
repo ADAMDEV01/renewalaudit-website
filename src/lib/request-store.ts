@@ -111,6 +111,10 @@ export type SaveResult = {
 export async function saveRequest(
   data: AuditRequestData,
 ): Promise<SaveResult> {
+  if (!redis && process.env.NODE_ENV === "production") {
+    throw new Error("Request persistence is not configured for production.");
+  }
+
   const hash = payloadHash(data);
   const dedupeKey = `${DEDUPE_PREFIX}:${hash}`;
   const now = new Date().toISOString();
