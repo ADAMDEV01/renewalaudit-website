@@ -1,5 +1,6 @@
 /**
- * How It Works page content.
+ * How It Works page content — visual timeline with per-step
+ * "you provide / we do" details plus the logistics answers.
  */
 
 export const howItWorks = {
@@ -9,85 +10,103 @@ export const howItWorks = {
     "You send us your contracts and subscriptions — we return an organized, source-referenced picture of your commitments. Everything happens by email. There are no accounts, no software to install, and no access to your systems.",
   steps: [
     {
-      title: "Submit Your Request",
+      title: "Submit your request",
       summary:
-        "Choose a package and tell us about your company and the documents you want reviewed.",
-      details: [
-        "Fill in the request form — company details, document count, and preferred package.",
-        "No documents are needed at this stage.",
-        "We review the scope and send you a quotation by email.",
+        "Tell us about your company, what you want reviewed, and your preferred package. No documents needed yet.",
+      youProvide: [
+        "Company name, business email, and country",
+        "What you want reviewed (contracts, subscriptions, or both)",
+        "A rough document count",
       ],
+      weDo: [
+        "Review your scope and reply with a clear, fixed quotation",
+        "Answer any questions before you commit to anything",
+      ],
+      cta: { label: "Start your request", href: "/request-audit" },
     },
     {
-      title: "Share Your Documents Securely",
+      title: "Receive your quotation",
       summary:
-        "After we agree on scope, you receive secure upload instructions for your files.",
-      details: [
-        "You approve the quotation and pay a 50% deposit to start.",
-        "We send you a document checklist and secure upload instructions.",
-        "Accepted files: PDF, DOCX, XLSX, CSV, PNG, JPG.",
+        "We confirm the scope, the deliverables, and the price by email — you approve it to begin.",
+      youProvide: [
+        "Your approval of the quotation",
+        "The 50% deposit (the balance is due on delivery)",
       ],
+      weDo: [
+        "Send a written quotation with exact deliverables and timeline",
+        "Start only after your approval — no surprise charges",
+      ],
+      cta: { label: "See pricing first", href: "/pricing" },
     },
     {
-      title: "We Review Your Documents",
+      title: "Approve & share documents securely",
       summary:
-        "We read the fine print: terms, costs, renewal dates, and cancellation notice periods.",
-      details: [
-        "Every key data point is traced back to its source document.",
-        "Anything we cannot confirm is clearly marked as unconfirmed.",
-        "Potentially overlapping services are flagged for your verification.",
+        "You receive a document checklist and a secure upload link. Your files never travel as open email attachments.",
+      youProvide: [
+        "Your contracts, subscription confirmations, and invoices",
+        "Files in PDF, DOCX, XLSX, CSV, PNG, or JPG format",
       ],
+      weDo: [
+        "Send a checklist so you know exactly what to collect",
+        "Provide a secure upload link for your files",
+        "Confirm receipt and completeness before the clock starts",
+      ],
+      cta: { label: "Request an Audit", href: "/request-audit" },
     },
     {
-      title: "Receive Your Audit Results",
+      title: "Receive your results",
       summary:
-        "You get your report, spreadsheet, and calendar (per package), with clear next steps.",
-      details: [
-        "Deliverables depend on your package — see Pricing for details.",
-        "Every finding is prioritized, so you know what needs action first.",
-        "You decide what to keep, cancel, or renegotiate — we never act on your behalf.",
+        "You get your report, register, and calendar (per package) — organized, prioritized, and source-referenced.",
+      youProvide: [],
+      weDo: [
+        "Deliver your results within the agreed timeline",
+        "Mark every unconfirmed data point so you know what to verify",
+        "Leave every decision with you — we never act on your behalf",
       ],
+      cta: { label: "See a sample report", href: "/sample-report" },
     },
   ],
   turnaround: {
     title: "Turnaround",
-    text: "Target turnaround: 3 business days after all required files are received, depending on volume and complexity.",
+    text: "Target turnaround: 3 business days after all required files are received, depending on volume and complexity. The clock starts when we confirm we have everything we need — not when the request is submitted.",
   },
-  journey: {
-    eyebrow: "The Customer Journey",
-    title: "What Working Together Looks Like",
-    stages: [
+  logistics: {
+    eyebrow: "The Practical Details",
+    title: "What You'll Want to Know",
+    items: [
       {
-        title: "Tell us what you need",
-        description:
-          "Submit your request with company details, a document estimate, and your preferred package.",
+        question: "When does payment happen?",
+        answer:
+          "You pay nothing when submitting the request. After you approve the quotation, a 50% deposit starts the work; the remaining balance is due on delivery of your results. All prices are in USD.",
+        // TODO(owner): confirm deposit/balance terms and accepted payment methods.
       },
       {
-        title: "Get your quotation",
-        description:
-          "We confirm the scope by email and send you a clear, fixed quotation.",
+        question: "When does the turnaround start?",
+        answer:
+          "The 3-business-day target starts after we receive all required files and confirm they are complete — not when the request is submitted. If files are missing, we tell you exactly what we still need.",
       },
       {
-        title: "Approve & pay the deposit",
-        description:
-          "You approve the quotation and pay a 50% deposit to begin.",
+        question: "Which files are accepted?",
+        answer:
+          "PDF, DOCX, XLSX, CSV, PNG, and JPG. One file counts as one document, and contracts and invoices both count toward your package limit.",
       },
       {
-        title: "Share your documents",
-        description:
-          "You receive secure upload instructions and share your contracts, subscriptions, and invoices.",
+        question: "How are my files handled?",
+        answer:
+          "You share files through a secure upload link after approval — never as open email attachments. Access is limited to the person preparing your audit, and documents are deleted according to our retention policy after delivery.",
       },
       {
-        title: "We review",
-        description:
-          "We review terms, costs, renewal dates, and notice deadlines — and flag what needs attention.",
+        question: "What exactly do I receive?",
+        answer:
+          "Depending on your package: a consolidated contract register (Excel), a renewal & cancellation deadline report (PDF), an importable renewal calendar (.ics), a potential-overlap review, and a prioritized action list. See Pricing for the full comparison.",
       },
       {
-        title: "Get your results",
-        description:
-          "You receive your report, register, and calendar — organized, prioritized, and source-referenced.",
+        question: "What do you NOT do?",
+        answer:
+          "We do not cancel subscriptions, contact vendors, or negotiate on your behalf — and we do not provide legal advice. We identify obligations, dates, and risks; every decision and action stays with you.",
       },
     ],
+    pricingLink: { label: "Compare packages and deliverables", href: "/pricing" },
   },
   cta: {
     title: "Ready to start?",

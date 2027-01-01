@@ -1,60 +1,111 @@
+/**
+ * Request Audit page content: multi-step form copy, field reasons,
+ * suggestion/warning logic copy, and side info.
+ */
+
 import type {
   DocumentEstimate,
   PackageOption,
   ReviewScope,
 } from "@/lib/validations";
 
-/**
- * Request Audit page content: form labels, option labels, and side info.
- */
-
 export const requestAudit = {
   title: "Request an Audit",
-  intro: "Tell us about your business and the documents you want reviewed.",
+  intro: "Tell us about your business and the documents you want reviewed. Six short steps — about two minutes.",
   noUploadsNote:
     "No documents are needed at this stage. After you approve the quotation, we send you secure upload instructions.",
   form: {
+    progressLabel: "Form progress",
+    steps: {
+      company: "Company",
+      scope: "Documents",
+      count: "Count",
+      package: "Package",
+      details: "Details",
+      review: "Review",
+    },
     sections: {
       company: "Your company",
-      scope: "Your audit",
+      scope: "What should we review?",
+      count: "How many documents?",
+      package: "Which package?",
+      details: "Anything else?",
+      review: "Review and submit",
     },
     fields: {
       companyName: {
         label: "Company name",
         placeholder: "e.g. Northwind Studio",
+        reason: "So your quotation and reference number are addressed correctly.",
       },
       email: {
         label: "Business email",
         placeholder: "you@company.com",
-        hint: "We use this only to reply to your request.",
+        reason: "Our main contact channel — your quotation, upload link, and results all arrive here.",
       },
       country: {
         label: "Country",
         placeholder: "e.g. Germany",
+        reason: "Helps us plan time zones for any calls and consider regional document formats.",
+      },
+      reviewScope: {
+        label: "Document types",
+        reason: "Tells us what to look for when we read your documents — contracts, subscriptions, or both.",
       },
       estimatedDocuments: {
         label: "Estimated documents",
-        hint: "Contracts and invoices both count. A rough estimate is fine.",
+        reason:
+          "A rough count is fine — it lets us confirm the right package and price before you commit to anything. Contracts and invoices both count.",
       },
       preferredPackage: {
         label: "Preferred package",
-        hint: "We will confirm the fit with your quotation.",
-      },
-      reviewScope: {
-        label: "What to review",
+        reason:
+          "Your starting point — we confirm the fit (or suggest a better one) with your quotation.",
       },
       additionalDetails: {
         label: "Additional details",
-        hint: "Optional — anything specific you want us to look at?",
+        reason: "Optional — the more specific you are, the more targeted your quotation and audit.",
         placeholder:
           "e.g. We suspect we have two overlapping design tools and want to check before renewals in Q2…",
       },
+      consent: {
+        label: "I agree to the Terms of Service and the Privacy Policy, and understand this is a service, not software.",
+      },
+      next: "Continue",
+      back: "Back",
       submit: "Submit Request",
       submitting: "Sending…",
     },
+    suggestions: {
+      business: "11–25 documents fits the Business package — we've highlighted it for you.",
+      customRoute:
+        "More than 50 documents needs a custom scope, so we've selected the Custom package for you.",
+    },
+    warnings: {
+      conflict: (pkg: string, limit: number) =>
+        `${pkg} covers up to ${limit} documents — your estimate is higher. The audit would stop early; we recommend a larger package or Custom.`,
+    },
+    review: {
+      title: "One last look",
+      subtitle: "Check everything below — you can edit any step before submitting.",
+      edit: "Edit",
+      priceLabel: "One-time price",
+      customPrice: "Custom quotation",
+      priceNote:
+        "50% deposit after you approve the quotation, balance on delivery. Nothing is charged today.",
+      summaryLabels: {
+        company: "Company",
+        email: "Email",
+        country: "Country",
+        scope: "What to review",
+        count: "Estimated documents",
+        pkg: "Package",
+        details: "Additional details",
+        none: "—",
+      },
+    },
     successNote:
-      "By submitting, you agree to our Terms of Service and Privacy Policy. We reply with a quotation, usually within 1–2 business days.",
-    // TODO(owner): confirm the 1–2 business day response time.
+      "You'll receive a confirmation email with a reference number right after submitting.",
   },
   side: {
     heading: "What happens next",
@@ -62,7 +113,8 @@ export const requestAudit = {
       {
         title: "We confirm the scope",
         description:
-          "We review your request and reply by email with a clear quotation, usually within 1–2 business days.",
+          "We review your request and reply by email with a clear quotation — usually within 1 business day.",
+        // TODO(owner): confirm the 1-business-day response time.
       },
       {
         title: "You approve & pay the deposit",
@@ -105,7 +157,7 @@ export const documentEstimateHints: Record<DocumentEstimate, string> = {
   "up-to-10": "Fits the Starter package.",
   "11-25": "Fits the Business package.",
   "26-50": "Fits the Complete package.",
-  "more-than-50": "We will send a custom quotation.",
+  "more-than-50": "Needs a custom quotation.",
 };
 
 export const packageHints: Record<PackageOption, string> = {
