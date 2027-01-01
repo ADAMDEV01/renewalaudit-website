@@ -39,16 +39,16 @@ export const howItWorks = {
       cta: { label: "See pricing first", href: "/pricing" },
     },
     {
-      title: "Approve & share documents securely",
+      title: "Approve & agree the document transfer",
       summary:
-        "You receive a document checklist and a secure upload link. Your files never travel as open email attachments.",
+        "After you approve the quotation, we agree a file-transfer method and identify the provider before you share any documents. Do not send sensitive files through an unverified link or ordinary email attachment.",
       youProvide: [
         "Your contracts, subscription confirmations, and invoices",
         "Files in PDF, DOCX, XLSX, CSV, PNG, or JPG format",
       ],
       weDo: [
         "Send a checklist so you know exactly what to collect",
-        "Provide a secure upload link for your files",
+        "Confirm the file-transfer provider, access arrangements and instructions before you share files",
         "Confirm receipt and completeness before the clock starts",
       ],
       cta: { label: "Request an Audit", href: "/request-audit" },
@@ -83,7 +83,7 @@ export const howItWorks = {
       {
         question: "When does the turnaround start?",
         answer:
-          "The 3-business-day target starts after we receive all required files and confirm they are complete — not when the request is submitted. If files are missing, we tell you exactly what we still need.",
+          "The 3-business-day target starts after we receive all required files and confirm they are complete — not when the request is submitted. The agreed transfer method and provider are confirmed before you share files.",
       },
       {
         question: "Which files are accepted?",
