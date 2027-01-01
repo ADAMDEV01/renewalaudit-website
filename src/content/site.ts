@@ -11,7 +11,7 @@ export const site = {
   description:
     "We review your contracts and subscriptions, identify renewal risks, and organize your upcoming obligations into one clear, actionable report.",
   // TODO(owner): replace with the real public contact email before launch.
-  contactEmail: "hello@renewalaudit.com",
+  contactEmail: "admjmhh40@gmail.com",
   copyright: `Copyright © ${new Date().getFullYear()} ${"RenewalAudit"}. All rights reserved.`,
 } as const;
 
