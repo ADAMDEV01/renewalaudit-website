@@ -88,6 +88,17 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="operator-heading" className="bg-mist/40">
+        <div className="mx-auto max-w-3xl px-4 py-12 lg:px-8">
+          <div className="rounded-xl border border-mist bg-white p-6 md:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark">Who runs RenewalAudit</p>
+            <h2 id="operator-heading" className="mt-3 text-2xl font-bold tracking-tight text-navy">Adam Gomaa Hassan</h2>
+            <p className="mt-3 text-sm leading-relaxed text-slate-600">RenewalAudit is run as an independent service. You communicate directly with the person coordinating your review, and the agreed scope, deliverables and price are confirmed in writing before paid work begins.</p>
+            <p className="mt-4 text-sm"><a href="mailto:admjmhh40@gmail.com" className="font-medium text-accent-dark hover:underline">Contact the operator</a></p>
+          </div>
+        </div>
+      </section>
+
       <CtaBanner
         title={about.cta.title}
         subtitle={about.cta.subtitle}
