@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter);
+}
+
+@theme {
+  /*
+   * RenewalAudit design tokens — Premium Minimal B2B
+   * Navy #101C2C (headings, key elements) · White · Light Grey #EAF0F5 ·
+   * Accent #2C8C79 (CTAs, positive states).
+   * --color-accent-dark is the WCAG AA-safe shade used for small text and
+   * buttons with white text (contrast on white ≈ 6.3:1).
+   */
+  --color-navy: #101c2c;
+  --color-navy-800: #1a2b3f;
+  --color-navy-700: #24384e;
+  --color-navy-500: #3a4f66;
+  --color-navy-100: #c9d5e2;
+  --color-navy-50: #edf2f7;
+
+  --color-mist: #eaf0f5;
+
+  --color-accent: #2c8c79;
+  --color-accent-dark: #1f6b5c;
+  --color-accent-dark-hover: #1a5b4e;
+  --color-accent-light: #e4f2ee;
+
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+
+  @keyframes accordion-down {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes accordion-up {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-slate-600 antialiased;
+  }
+
+  /* Visible focus for keyboard users across the whole site (WCAG 2.4.7) */
+  :focus-visible {
+    outline: 2px solid var(--color-accent-dark);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: var(--color-accent-light);
+    color: var(--color-navy);
+  }
+}
