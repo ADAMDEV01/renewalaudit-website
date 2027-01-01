@@ -1,10 +1,4 @@
-/**
- * Pricing content — one-time prices in USD. No monthly subscription.
- *
- * TODO(owner): every rule in `pricingNotes` is a DRAFT DEFAULT and needs
- * your confirmation before launch (document counting, complexity fees,
- * deposit terms).
- */
+/** Pricing content — one-time prices in USD. No monthly subscription. */
 
 export type PackageId = "starter" | "business" | "complete" | "custom";
 
@@ -96,13 +90,11 @@ export const comparisonRows = [
 ] as const;
 
 export const pricingNotes = {
-  // TODO(owner): confirm — contracts and invoices both count toward the limit.
   terms: [
     "Contracts and invoices both count toward the limit. One file = one document.",
     "Accepted files: PDF, DOCX, XLSX, CSV, PNG, JPG.",
     "Any extra fee for complex documents is quoted and approved before work starts.",
   ],
-  // TODO(owner): confirm the "not included" list wording.
   notIncluded: [
     "Legal advice",
     "Cancelling subscriptions on your behalf",
