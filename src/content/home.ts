@@ -265,7 +265,7 @@ export const security = {
       icon: CalendarRange,
       title: "Deletion after delivery",
       description:
-        "Documents are deleted according to the retention policy in our Privacy Policy after your results are delivered.",
+        "Audit documents are deleted within 30 days after delivery, as stated in our Privacy Policy.",
     },
     {
       icon: Files,
