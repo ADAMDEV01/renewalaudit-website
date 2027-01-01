@@ -1,9 +1,17 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { packages, pricingNotes } from "@/content/pricing";
 import { cn } from "@/lib/utils";
+
+export const metadata: Metadata = {
+  title: "Pricing",
+  description:
+    "One-time pricing in USD: Starter $100, Business $175, Complete $300, or a custom quote for more than 50 documents. No subscriptions — you buy the review, not the software.",
+  alternates: { canonical: "/pricing" },
+};
 
 export function PricingPreview() {
   const featured = packages.filter((pkg) => pkg.id !== "custom");
