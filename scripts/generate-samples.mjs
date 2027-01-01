@@ -22,7 +22,7 @@ const NAVY = "FF101C2C";
 
 const records = [
   { id: "R-01", vendor: "Figma Tools Inc.", service: "Design Tool", term: "Team plan — 12 seats", cost: 1680, renews: "Feb 14, 2027", noticeBy: "Jan 30, 2027", status: "Review", source: "Contract, p. 4" },
-  { id: "R-02", vendor: "Pipeline CRM Ltd.", service: "CRM Platform", term: "Growth plan — 10 seats", cost: 2400, renews: "Mar 02, 2027", noticeBy: "Feb 02, 2027", status: "Tracked", source: "Order form §3" },
+  { id: "R-02", vendor: "Pipeline CRM Ltd.", service: "CRM Platform", term: "Growth plan — 10 seats", cost: 2400, renews: "Mar 02, 2027", noticeBy: "Jan 31, 2027", status: "Tracked", source: "Order form §3" },
   { id: "R-03", vendor: "Cumulus Systems", service: "Cloud Service", term: "Storage & compute", cost: 3600, renews: "Mar 18, 2027", noticeBy: "Mar 03, 2027", status: "Verify", source: "Invoice #1182" },
   { id: "R-04", vendor: "Chatterly Inc.", service: "Team Messaging App", term: "Business plan", cost: 1200, renews: "Mar 27, 2027", noticeBy: "Mar 12, 2027", status: "Tracked", source: "Contract, p. 2" },
   { id: "R-05", vendor: "SignFlow Ltd.", service: "E-signature Tool", term: "Standard plan", cost: 660, renews: "May 09, 2027", noticeBy: "Apr 24, 2027", status: "Confirmed", source: "Contract, p. 3" },
@@ -41,10 +41,13 @@ const records = [
   { id: "R-18", vendor: "Coursely Ltd.", service: "Knowledge Base", term: "Team plan", cost: 588, renews: "Dec 20, 2027", noticeBy: "Dec 05, 2027", status: "Tracked", source: "Order form §1" },
 ];
 
+const priceIncreaseFinding = "Previous invoice: $2,400/year. Renewal quote: $2,760/year — a $360 (15%) increase. Confirm the contractual basis before renewal.";
+const negotiationEmail = "Subject: Request to review the proposed renewal price\\n\\nHello,\\n\\nWe noticed the annual price has increased from $2,400 to $2,760. Could you explain the basis for this 15% increase and consider maintaining the previous rate or offering a more suitable tier?\\n\\nThank you.";
+
 const actions = [
   { priority: "High", action: "Decide on the Design Tool renewal — cancellation notice is due by Jan 30.", due: "By Jan 30" },
   { priority: "High", action: "Verify Cloud Service usage and tier before the notice deadline.", due: "By Mar 03" },
-  { priority: "Medium", action: "Check CRM Platform seat count against active users.", due: "Before Feb 02" },
+  { priority: "Medium", action: "Check CRM Platform seat count against active users.", due: "Before Jan 31" },
   { priority: "Medium", action: "Confirm the Team Messaging App plan size against current headcount.", due: "Before Mar 12" },
   { priority: "Low", action: "Review the E-signature Tool plan at renewal — usage appears stable.", due: "By May 09" },
 ];
@@ -218,6 +221,19 @@ async function generatePdf() {
     text(`Due: ${action.due}`, { x: margin + 10, size: 9, color: slate });
     y -= 20;
   });
+
+  ensureSpace(145);
+  text("Price Increase Check — CRM Platform", { x: margin, size: 14, font: bold, color: navy });
+  y -= 20;
+  text(priceIncreaseFinding, { x: margin, size: 9 });
+  y -= 34;
+  text("Ready-to-send negotiation email (example)", { x: margin, size: 11, font: bold, color: navy });
+  y -= 18;
+  for (const emailLine of negotiationEmail.split("\\n")) {
+    ensureSpace(24);
+    text(emailLine.slice(0, 100), { x: margin, size: 8 });
+    y -= 12;
+  }
 
   ensureSpace(120);
   text("Notes", { x: margin, size: 14, font: bold, color: navy });
