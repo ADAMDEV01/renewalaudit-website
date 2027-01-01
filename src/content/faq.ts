@@ -10,14 +10,24 @@ export const faq = {
     "Short, honest answers. If your question is not here, send us an email — we reply personally.",
   items: [
     {
-      question: "What documents do I need to provide?",
+      question: "Do I send documents with my request?",
       answer:
-        "Signed contracts, order forms, subscription confirmations, and recent invoices for the services you want reviewed. PDF, DOCX, XLSX, CSV, PNG, and JPG files all work. After your request, we send you a simple checklist so you know exactly what to collect.",
+        "No. The request form only collects company details, a rough document count, and your preferred package — no uploads. Documents are shared only after you approve the quotation and receive secure upload instructions.",
     },
     {
-      question: "Do you need access to my accounts?",
+      question: "How do I share my contracts securely?",
       answer:
-        "No. We never ask for logins or account access. We work only from the documents you share with us through a secure upload.",
+        "After you approve the quotation, we send you a document checklist and a secure upload link. Your files never travel as open email attachments, and access is limited to the person preparing your audit.",
+    },
+    {
+      question: "Who can see my files?",
+      answer:
+        "Only the auditor preparing your review works with your documents. We never ask for account logins or passwords, we do not sell data, and files are deleted according to the retention policy in our Privacy Policy.",
+    },
+    {
+      question: "Do you provide legal advice?",
+      answer:
+        "No. We organize and summarize what your documents say — dates, costs, notice periods, and overlaps. That is not legal, accounting, tax, or financial advice, and it does not replace a qualified professional.",
     },
     {
       question: "Will you cancel subscriptions on my behalf?",
@@ -25,31 +35,41 @@ export const faq = {
         "No. We identify obligations, dates, and notice deadlines — you decide what to keep, cancel, or renegotiate. You stay in control of every action taken.",
     },
     {
-      question: "How long does an audit take?",
+      question: "What if my contracts are unclear or details are missing?",
       answer:
-        "Our target is 3 business days after we receive all required files. Larger or more complex document sets can take longer — we confirm the exact timeline with your quotation.",
+        "We clearly mark anything we could not confirm in your results, so you know exactly what to verify. The audit shows both what we found and what still needs checking — you never have to guess which is which.",
     },
     {
-      question: "Are my documents kept confidential?",
+      question: "What happens if I exceed the document limit of my package?",
       answer:
-        "Yes. Your documents are used only to prepare your audit, shared only with the person preparing it, and deleted according to the retention policy in our Privacy Policy.",
-      // TODO(owner): decide whether you offer signed NDAs and add a line here.
+        "We confirm the document count with your quotation, so this is rare. If more documents appear mid-audit, we pause and quote the additional scope — nothing is charged without your approval.",
     },
     {
-      question: "Can you review international contracts?",
+      question: "Do you work with international clients?",
       answer:
-        "Yes, we work with clients worldwide. We currently review contracts written in English.",
+        "Yes, we work with clients worldwide. We currently review contracts written in English. Prices are in USD and all communication is by email.",
       // TODO(owner): confirm language support policy.
     },
     {
-      question: "What happens if some contract details are missing?",
+      question: "When does the turnaround clock start?",
       answer:
-        "We clearly mark anything we could not confirm in your results, so you know exactly what to verify. The audit shows both what we found and what still needs checking.",
+        "The target is 3 business days after all required files are received and confirmed complete — not when the request is submitted. If anything is missing, we tell you exactly what we still need.",
     },
     {
-      question: "Can I request a custom audit?",
+      question: "How do I pay?",
       answer:
-        "Yes. If you have more than 50 documents, unusual contract types, or specific questions, mention it in the request form and we will send you a custom quotation.",
+        "After you approve the quotation, a 50% deposit starts the work and the balance is due on delivery. All prices are one-time and in USD — no subscriptions.",
+      // TODO(owner): confirm accepted payment methods.
+    },
+    {
+      question: "Are there extra fees?",
+      answer:
+        "Not by default. If a document needs unusual effort, any additional fee is quoted and approved by you before work starts — you approve it first or we skip it.",
+    },
+    {
+      question: "Can I request additional review after delivery?",
+      answer:
+        "Yes. If you want more documents reviewed later, we quote it as a follow-up audit. Small clarifications about your delivered results are answered by email at no charge.",
     },
   ],
   cta: {

@@ -1,32 +1,53 @@
 /**
  * About page content.
- * Deliberately no invented history, team, or client claims.
+ * Deliberately no invented history, team, clients, or certifications.
+ * TODO(owner): add the real company story once you are ready to publish it.
  */
 
 export const about = {
   eyebrow: "About",
-  title: "Clarity for Recurring Commitments",
+  title: "Why Send Your Documents to This Service?",
   intro:
-    "RenewalAudit is an independent contract and subscription audit service for companies that manage many recurring commitments but have no single place to track them. We provide a one-time review-and-organization service — you buy the audit, you own the results.",
+    "That is the right question — and the one this page answers directly. RenewalAudit is an independent contract and subscription audit service. You buy a one-time review; you own the organized results.",
+  // TODO(owner): add the real company story — who runs RenewalAudit, legal
+  // entity, where it is based, and why you started it.
   sections: [
     {
-      heading: "Who this is for",
+      heading: "Why this service exists",
       paragraphs: [
-        "We work with businesses that run on subscriptions and vendor contracts: marketing agencies, software development agencies, consulting firms, and professional services companies. The ideal starting point is a team of 5–50 people with several SaaS subscriptions and vendor contracts — big enough for costs to add up, small enough that a clear one-time review covers it.",
+        "Most businesses with 5–50 people run on a stack of SaaS subscriptions and vendor contracts that grew one signed PDF at a time. Nobody chose for it to be disorganized — it just accreted. The result is a common pattern: renewals happen automatically, notice periods pass unseen, and no single person or file can answer “what are we committed to, and until when?”",
+        "Existing answers tend to be software: another subscription to manage your subscriptions, with logins, seats, and its own renewal date. For many teams, the problem is not missing software — it is an unreviewed pile of documents. That is the gap this service fills: one careful, human review that turns the pile into organized, source-referenced files you own.",
       ],
     },
     {
-      heading: "How we work",
+      heading: "The problem we solve",
       paragraphs: [
-        "Everything happens by email. You send a request, we agree on scope and send a quotation, you share your documents securely, and we return organized, source-referenced results. There are no accounts to create and no software to install.",
-        "We read your documents carefully and turn them into files you can actually use: a consolidated register, a renewal and cancellation deadline report, a calendar of upcoming deadlines, and a prioritized action list. Every key data point references the contract or invoice it came from, and anything we could not confirm is clearly marked.",
+        "We give you a single, trustworthy answer to three questions: What are we paying for? When does it renew? By when must we act to cancel or renegotiate? Everything we deliver — the register, the report, the calendar — exists to make those three answers obvious and actionable.",
       ],
     },
     {
-      heading: "What we believe",
+      heading: "Our method",
       paragraphs: [
-        "Recurring costs deserve the same attention as one-time purchases. Auto-renew clauses and missed notice periods quietly cost businesses money every year — and the fix is usually not more software, but a clear, organized view of what you have actually signed.",
-        "That is why our deliverables are deliberately practical: ready-to-use files, not dashboards to maintain. You pay once, you get the full picture, and you decide what happens next.",
+        "Every audit follows the same five stages:",
+      ],
+      method: [
+        "Collect — we agree the scope with you and provide a document checklist and secure upload.",
+        "Extract — every contract is read for terms, costs, renewal dates, and cancellation notice periods.",
+        "Verify — each key data point is checked against its source document and referenced to it.",
+        "Flag — potential overlaps, short notice windows, and unconfirmed data are clearly marked.",
+        "Deliver — you receive files you already know how to use: PDF, Excel, and calendar formats.",
+      ],
+    },
+    {
+      heading: "Accuracy and review standards",
+      paragraphs: [
+        "Our standard is simple: you should be able to check every claim we make. Every key data point in your deliverables cites the contract or invoice it came from. Anything ambiguous or unverifiable is explicitly marked as unconfirmed rather than guessed — you always know what we found versus what needs your verification. If a document is unclear, we say so in the results instead of smoothing it over.",
+      ],
+    },
+    {
+      heading: "Confidentiality",
+      paragraphs: [
+        "Your documents are used only to prepare your audit. Access is limited to the person preparing it, files are shared through a secure upload rather than open email attachments, and everything is deleted according to the retention policy in our Privacy Policy. We never ask for logins to your accounts — the documents are enough.",
       ],
     },
     {
@@ -41,9 +62,13 @@ export const about = {
         "We are not software — there is nothing to log into after delivery.",
       ],
     },
+    {
+      heading: "Our mission",
+      paragraphs: [
+        "Recurring commitments should be as visible as any other business cost — and reviewing them should not require buying another subscription. We want every client to end the audit with the same thing: a clear, source-referenced picture of what they pay for, what renews when, and what to do next. You pay once, you get the full picture, and you decide what happens after that.",
+      ],
+    },
   ],
-  // TODO(owner): add real background (who runs RenewalAudit, legal entity,
-  // where it is based) once you are ready to publish it.
   cta: {
     title: "Want a clearer picture of your commitments?",
     subtitle:
