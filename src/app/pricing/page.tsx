@@ -32,7 +32,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "Pricing",
   description:
-    "One-time pricing in USD: Starter $100, Business $175, Complete $300, or a custom quote for more than 50 documents. No subscriptions — you buy the review, not the software.",
+    "Before You Sign pre-signature reviews are $49 per contract. Renewal Audit packages are one-time: Starter $100, Business $175, Complete $300, or a custom quote.",
   alternates: { canonical: "/pricing" },
 };
 
@@ -160,6 +160,20 @@ export default function PricingPage() {
             <h2 className="mt-2 text-xl font-bold text-navy">{pricingNotes.negotiation.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{pricingNotes.negotiation.text}</p>
             <p className="mt-3 text-xs text-slate-500">This is separate from the fixed-price audit packages.</p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="before-sign-pricing" className="pb-14">
+        <div className="mx-auto max-w-6xl px-4 lg:px-8">
+          <div className="grid gap-6 rounded-2xl border border-accent-dark/25 bg-mist/35 p-7 md:grid-cols-[1fr_auto] md:items-center md:p-9">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark">Before you commit</p>
+              <h2 id="before-sign-pricing" className="mt-2 text-2xl font-bold text-navy">Before You Sign — $49 per contract</h2>
+              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-600">A one-page commercial review before signing a new agreement or accepting a renewal: auto-renewal and notice dates, price increase conditions, minimum term and seat commitments, total cost, plus supplier questions and a ready-to-send email.</p>
+              <p className="mt-3 text-xs leading-relaxed text-slate-500">Commercial terms review only, not legal advice. Complex legal clauses or significant commitments should be reviewed by a qualified lawyer.</p>
+            </div>
+            <Link href="/before-you-sign" className={cn(buttonVariants({ size: "lg" }), "whitespace-nowrap")}>Explore Before You Sign <ArrowRight className="h-4 w-4" /></Link>
           </div>
         </div>
       </section>
