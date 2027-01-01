@@ -1,69 +1,42 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-inter);
-}
+@theme inline { --font-sans: var(--font-inter); }
 
 @theme {
-  /*
-   * RenewalAudit design tokens — Premium Minimal B2B
-   * Navy #101C2C (headings, key elements) · White · Light Grey #EAF0F5 ·
-   * Accent #2C8C79 (CTAs, positive states).
-   * --color-accent-dark is the WCAG AA-safe shade used for small text and
-   * buttons with white text (contrast on white ≈ 6.3:1).
-   */
   --color-navy: #101c2c;
   --color-navy-800: #1a2b3f;
   --color-navy-700: #24384e;
   --color-navy-500: #3a4f66;
   --color-navy-100: #c9d5e2;
   --color-navy-50: #edf2f7;
-
   --color-mist: #eaf0f5;
-
   --color-accent: #2c8c79;
   --color-accent-dark: #1f6b5c;
   --color-accent-dark-hover: #1a5b4e;
   --color-accent-light: #e4f2ee;
-
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-    to {
-      height: 0;
-    }
-  }
+  @keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+  @keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { @apply bg-white font-sans text-slate-600 antialiased; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-accent-dark); outline-offset: 3px; }
+  ::selection { background: var(--color-accent-light); color: var(--color-navy); }
+}
 
-  body {
-    @apply bg-white font-sans text-slate-600 antialiased;
-  }
+@layer components {
+  .section-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-7 lg:px-10; }
+  .section-space { @apply py-16 sm:py-20 lg:py-28; }
+  .eyebrow { @apply text-[11px] font-bold uppercase tracking-[0.22em] text-accent-dark; }
+  .surface-card { @apply rounded-2xl border border-slate-200/80 bg-white shadow-[0_12px_40px_-28px_rgba(16,28,44,0.28)]; }
+  .surface-card-hover { @apply transition duration-300 hover:-translate-y-1 hover:border-accent/40 hover:shadow-[0_24px_55px_-30px_rgba(16,28,44,0.35)]; }
+}
 
-  /* Visible focus for keyboard users across the whole site (WCAG 2.4.7) */
-  :focus-visible {
-    outline: 2px solid var(--color-accent-dark);
-    outline-offset: 2px;
-  }
-
-  ::selection {
-    background: var(--color-accent-light);
-    color: var(--color-navy);
-  }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

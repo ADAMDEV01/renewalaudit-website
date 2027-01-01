@@ -109,8 +109,7 @@ public/
 ## Open TODOs (draft defaults awaiting owner confirmation)
 
 - **Brand name** — "RenewalAudit" is a temporary name.
-- **Contact email** — `hello@renewalaudit.com` is a placeholder
-  (`src/content/site.ts`).
+- **Contact email** — `admjmhh40@gmail.com` is the current public contact inbox (`src/content/site.ts`).
 - **Pricing shared terms** — document counting, accepted files, and
   complexity-fee rules are draft defaults (`src/content/pricing.ts`).
 - **Response time** — "1–2 business days" wording (`src/content/request-audit.ts`).

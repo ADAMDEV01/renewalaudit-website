@@ -4,14 +4,12 @@
  */
 
 export const site = {
-  // TODO(owner): "RenewalAudit" is the temporary product name — confirm or replace.
   name: "RenewalAudit",
   tagline: "Know What You're Paying For. Never Miss a Renewal.",
   category: "Contract & Subscription Management Audit Service",
   description:
     "We review your contracts and subscriptions, identify renewal risks, and organize your upcoming obligations into one clear, actionable report.",
-  // TODO(owner): replace with the real public contact email before launch.
-  contactEmail: "hello@renewalaudit.com",
+  contactEmail: "admjmhh40@gmail.com",
   copyright: `Copyright © ${new Date().getFullYear()} ${"RenewalAudit"}. All rights reserved.`,
 } as const;
 
