@@ -7,18 +7,30 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { JsonLd } from "@/components/site/json-ld";
 import { faq } from "@/content/faq";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "What documents you need, confidentiality, turnaround time, international contracts, and more — honest answers about the RenewalAudit contract and subscription review service.",
+    "How documents are shared, who sees your files, when turnaround starts, how payment works, and what we do not do — honest answers about the RenewalAudit audit service.",
   alternates: { canonical: "/faq" },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: { "@type": "Answer", text: item.answer },
+  })),
 };
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqSchema} />
       <PageHero eyebrow={faq.eyebrow} title={faq.title} intro={faq.intro} />
 
       <section aria-label="All questions">
