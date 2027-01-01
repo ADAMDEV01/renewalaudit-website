@@ -49,8 +49,10 @@ async function PrefilledForm({
   const raw = Array.isArray(requested) ? requested[0] : requested;
   const defaultPackage: PackageOption | undefined =
     raw && isValidPackage(raw) ? raw : undefined;
+  const serviceParam = params.service;
+  const service = (Array.isArray(serviceParam) ? serviceParam[0] : serviceParam) === "before-you-sign" ? "before-you-sign" : undefined;
 
-  return <AuditRequestForm defaultPackage={defaultPackage} />;
+  return <AuditRequestForm defaultPackage={defaultPackage} service={service} />;
 }
 
 const sideIcons = [FileCheck, ShieldCheck, Timer];
