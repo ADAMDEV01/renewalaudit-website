@@ -109,9 +109,8 @@ export const pricingNotes = {
     "Negotiating or contacting vendors on your behalf",
   ],
   payment: {
-    // TODO(owner): confirm deposit percentage, balance timing, and payment methods.
     title: "Payment, simply",
-    text: "No payment is due when you submit your request. After you approve the quotation, a 50% deposit starts the work and the balance is due on delivery. All prices are one-time, in USD — no subscriptions, no renewals (we practice what we audit).",
+    text: "No payment is due when you submit your request. After you approve the written quotation, we send an invoice and confirm the payment method. The agreed deposit starts the work and the remaining balance is due on delivery. All prices are one-time, in USD — no subscriptions.",
   },
   negotiation: {
     title: "Negotiation support — success-based fee",
