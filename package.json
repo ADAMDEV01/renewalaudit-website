@@ -9,7 +9,10 @@
     "lint": "eslint",
     "samples": "node scripts/generate-samples.mjs",
     "predev": "npm run samples",
-    "prebuild": "npm run samples"
+    "prebuild": "npm run samples",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -27,7 +30,8 @@
     "react-hook-form": "^7.95.0",
     "resend": "^6.51.3",
     "tailwind-merge": "^3.7.3",
-    "zod": "^3.25.76"
+    "zod": "^3.25.76",
+    "@opennextjs/cloudflare": "^1.21.2"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
@@ -39,6 +43,7 @@
     "exceljs": "^4.4.0",
     "pdf-lib": "^1.17.1",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
   }
 }
