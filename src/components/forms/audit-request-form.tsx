@@ -87,6 +87,7 @@ export function AuditRequestForm({ defaultPackage, service }: { defaultPackage?:
     resolver: zodResolver(auditRequestSchema),
     mode: "onTouched",
     defaultValues: {
+      serviceType: isBeforeYouSign ? "before-you-sign" : "renewal-audit",
       companyName: "", email: "", country: "", reviewScope: isBeforeYouSign ? "contracts" : undefined,
       estimatedDocuments: isBeforeYouSign ? "up-to-10" : undefined, preferredPackage: isBeforeYouSign ? "starter" : defaultPackage,
       additionalDetails: isBeforeYouSign ? "Before You Sign request — $49 pre-signature commercial review for one contract. Please confirm scope and next steps.\n\n" : "", consent: false, honeypot: "",
@@ -124,7 +125,7 @@ export function AuditRequestForm({ defaultPackage, service }: { defaultPackage?:
       const response = await fetch("/api/audit-request", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
+        body: JSON.stringify({ ...values, serviceType: isBeforeYouSign ? "before-you-sign" : "renewal-audit" }),
       });
       if (response.ok) {
         const data = (await response.json().catch(() => null)) as { reference?: string } | null;
