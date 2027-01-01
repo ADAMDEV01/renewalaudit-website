@@ -94,9 +94,8 @@ function buildClientEmailHtml(data: RequestEmailData): string {
 
         <h2 ${STYLES.h2}>Your request</h2>
         <table ${STYLES.table}>
-          ${row("What to review", reviewScopeLabels[data.reviewScope])}
-          ${row("Estimated documents", documentEstimateLabels[data.estimatedDocuments])}
-          ${row("Preferred package", packageLabels[data.preferredPackage])}
+          ${row("Service", data.serviceType === "before-you-sign" ? "Before You Sign — $49 per contract (subject to scope confirmation)" : "Renewal Audit")}
+          ${data.serviceType === "renewal-audit" ? `${row("What to review", reviewScopeLabels[data.reviewScope])}${row("Estimated documents", documentEstimateLabels[data.estimatedDocuments])}${row("Preferred package", packageLabels[data.preferredPackage])}` : ""}
           ${row("Additional details", details)}
         </table>
 
@@ -142,9 +141,8 @@ function buildInternalEmailHtml(data: RequestEmailData): string {
           ${row("Company", escapeHtml(data.companyName))}
           ${row("Client email", escapeHtml(data.email))}
           ${row("Country", escapeHtml(data.country))}
-          ${row("What to review", reviewScopeLabels[data.reviewScope])}
-          ${row("Estimated documents", documentEstimateLabels[data.estimatedDocuments])}
-          ${row("Preferred package", packageLabels[data.preferredPackage])}
+          ${row("Service", data.serviceType === "before-you-sign" ? "Before You Sign — $49 per contract" : "Renewal Audit")}
+          ${data.serviceType === "renewal-audit" ? `${row("What to review", reviewScopeLabels[data.reviewScope])}${row("Estimated documents", documentEstimateLabels[data.estimatedDocuments])}${row("Preferred package", packageLabels[data.preferredPackage])}` : ""}
           ${row("Consent given", data.consent ? "Yes (Terms + Privacy)" : "No")}
         </table>
 
@@ -193,7 +191,7 @@ export async function sendRequestEmails(
       ...common,
       to: data.email,
       replyTo: to,
-      subject: `We received your audit request — ${data.reference}`,
+      subject: `${data.serviceType === "before-you-sign" ? "Before You Sign request received" : "We received your audit request"} — ${data.reference}`,
       html: buildClientEmailHtml(data),
     });
 
@@ -209,7 +207,7 @@ export async function sendRequestEmails(
       ...common,
       to,
       replyTo: data.email,
-      subject: `New audit request ${data.reference} — ${data.companyName}`,
+      subject: `New ${data.serviceType === "before-you-sign" ? "Before You Sign" : "Renewal Audit"} request ${data.reference} — ${data.companyName}`,
       html: buildInternalEmailHtml(data),
     });
 
