@@ -46,6 +46,7 @@ const REFERENCE_LENGTH = 6;
 /** Ambiguity-free alphabet (no 0/O, 1/I/L). */
 const REFERENCE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const DEDUPE_TTL_SECONDS = 60 * 60; // 1 hour
+const REQUEST_RETENTION_TTL_SECONDS = 60 * 60 * 24 * 365; // 12 months
 
 const KEY_PREFIX = "renewalaudit:request";
 const DEDUPE_PREFIX = "renewalaudit:dedupe";
@@ -85,6 +86,7 @@ function payloadHash(data: AuditRequestData): string {
     country: data.country.trim().toLowerCase(),
     reviewScope: data.reviewScope,
     estimatedDocuments: data.estimatedDocuments,
+    serviceType: data.serviceType,
     preferredPackage: data.preferredPackage,
     additionalDetails: (data.additionalDetails ?? "").trim(),
   };
@@ -126,6 +128,7 @@ export async function saveRequest(
       };
       const set = await redis.set(`${KEY_PREFIX}:${reference}`, record, {
         nx: true,
+        ex: REQUEST_RETENTION_TTL_SECONDS,
       });
       if (set === "OK") {
         await redis.set(dedupeKey, reference, { ex: DEDUPE_TTL_SECONDS });
@@ -178,7 +181,7 @@ export async function markEmailStatus(
       record.emailStatus = emailStatus;
       record.emailError = error;
       record.updatedAt = new Date().toISOString();
-      await redis.set(key, record);
+      await redis.set(key, record, { ex: REQUEST_RETENTION_TTL_SECONDS });
     }
     return;
   }
@@ -209,7 +212,7 @@ export async function updateRequestStatus(
     if (to < from) return false; // no backwards transitions
     record.status = status;
     record.updatedAt = new Date().toISOString();
-    await redis.set(key, record);
+    await redis.set(key, record, { ex: REQUEST_RETENTION_TTL_SECONDS });
     return true;
   }
 
