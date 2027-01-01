@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CircleCheck, Mail } from "lucide-react";
@@ -11,7 +12,44 @@ export const metadata: Metadata = {
   alternates: { canonical: "/thank-you" },
 };
 
-export default function ThankYouPage() {
+/** Reads ?ref= — the request's reference number. */
+async function ReferenceBanner({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
+  const params = await searchParams;
+  const requested = params.ref;
+  const reference = Array.isArray(requested) ? requested[0] : requested;
+
+  return (
+    <div className="mt-10 rounded-xl border border-accent-dark/30 bg-accent-light/60 p-6 text-left">
+      <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">
+        Your reference number
+      </p>
+      <p className="mt-1.5 font-mono text-2xl font-bold tracking-wider text-accent-dark">
+        {reference ?? "—"}
+      </p>
+      <p className="mt-2 text-sm leading-relaxed text-slate-600">
+        Keep this number — it is how we track your request. A confirmation
+        email with the same reference is on its way to your inbox.
+      </p>
+    </div>
+  );
+}
+
+function ReferenceSkeleton() {
+  return (
+    <div
+      className="mt-10 h-28 animate-pulse rounded-xl border border-mist bg-mist/40"
+      aria-hidden="true"
+    />
+  );
+}
+
+export default function ThankYouPage({
+  searchParams,
+}: PageProps<"/thank-you">) {
   return (
     <section aria-labelledby="thank-you-heading" className="bg-mist/40">
       <div className="mx-auto max-w-2xl px-4 py-20 text-center md:py-28 lg:px-8">
@@ -26,8 +64,12 @@ export default function ThankYouPage() {
         </h1>
         <p className="mt-5 leading-relaxed">
           We received your request and will review the scope. Expect an email
-          from us with your quotation, usually within 1–2 business days.
+          with your quotation — usually within 1 business day.
         </p>
+
+        <Suspense fallback={<ReferenceSkeleton />}>
+          <ReferenceBanner searchParams={searchParams} />
+        </Suspense>
 
         <div className="mt-10 rounded-xl border border-mist bg-white p-6 text-left shadow-sm">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-slate-500">

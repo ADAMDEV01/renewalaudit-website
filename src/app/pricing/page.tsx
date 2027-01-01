@@ -1,14 +1,30 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Check, FileQuestion, X } from "lucide-react";
+import {
+  ArrowRight,
+  Check,
+  CreditCard,
+  FileQuestion,
+  Info,
+  X,
+} from "lucide-react";
 import { PageHero } from "@/components/site/page-hero";
 import { CtaBanner } from "@/components/site/cta-banner";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import {
+  comparisonRows,
   packages,
+  pricingFaq,
   pricingIntro,
   pricingNotes,
+  valueSection,
   type PricingPackage,
 } from "@/content/pricing";
 import { cn } from "@/lib/utils";
@@ -28,7 +44,7 @@ function PackageCard({ pkg }: { pkg: PricingPackage }) {
       className={cn(
         "relative flex scroll-mt-24 flex-col rounded-xl border bg-white p-6 md:p-7",
         pkg.recommended
-          ? "border-accent-dark shadow-md ring-1 ring-accent-dark/20"
+          ? "border-accent-dark shadow-md ring-1 ring-accent-dark/20 lg:-my-3 lg:py-10"
           : "border-mist",
       )}
     >
@@ -70,7 +86,9 @@ function PackageCard({ pkg }: { pkg: PricingPackage }) {
       <Link
         href={`/request-audit?package=${pkg.id}`}
         className={cn(
-          buttonVariants({ variant: pkg.recommended ? "default" : "outline" }),
+          buttonVariants({
+            variant: pkg.recommended ? "default" : "outline",
+          }),
           "mt-7 w-full",
         )}
       >
@@ -78,6 +96,34 @@ function PackageCard({ pkg }: { pkg: PricingPackage }) {
         <ArrowRight className="h-4 w-4" aria-hidden="true" />
       </Link>
     </li>
+  );
+}
+
+function ComparisonCell({ value }: { value: boolean | string }) {
+  if (value === true) {
+    return (
+      <Check
+        className="mx-auto h-4 w-4 text-accent-dark"
+        aria-label="Included"
+      />
+    );
+  }
+  if (value === false) {
+    return (
+      <span className="text-slate-300" aria-label="Not included">
+        —
+      </span>
+    );
+  }
+  return <span className="text-sm font-medium text-navy">{value}</span>;
+}
+
+/** Small wrapper so cells can be marked up cleanly. */
+function ComparisonCellWrapper({ value }: { value: boolean | string }) {
+  return (
+    <td className="px-5 py-3.5 text-center">
+      <ComparisonCell value={value} />
+    </td>
   );
 }
 
@@ -90,16 +136,124 @@ export default function PricingPage() {
         intro={pricingIntro.subtitle}
       />
 
+      {/* Package cards */}
       <section aria-label="Packages">
-        <div className="mx-auto max-w-6xl px-4 py-16 md:py-20 lg:px-8">
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:py-18 lg:px-8">
+          <ul className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-4">
             {packages.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
           </ul>
+        </div>
+      </section>
 
-          {/* Common terms */}
-          <div className="mx-auto mt-14 max-w-3xl rounded-xl border border-mist bg-white p-6 md:p-8">
+      {/* Comparison table */}
+      <section aria-labelledby="comparison-heading" className="bg-mist/40">
+        <div className="mx-auto max-w-4xl px-4 py-14 md:py-20 lg:px-8">
+          <h2
+            id="comparison-heading"
+            className="text-center text-2xl font-bold tracking-tight text-navy md:text-3xl"
+          >
+            Every Deliverable, Compared
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-center text-sm leading-relaxed text-slate-500">
+            Exactly what each package includes — no hidden tiers, no
+            “contact us for details”.
+          </p>
+          <div className="mt-8 overflow-x-auto rounded-xl border border-mist bg-white shadow-sm">
+            <table className="w-full min-w-[560px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-mist bg-navy-50/60">
+                  <th scope="col" className="px-5 py-3.5 font-semibold text-navy">
+                    Deliverable
+                  </th>
+                  <th scope="col" className="px-5 py-3.5 text-center font-semibold text-navy">
+                    Starter
+                  </th>
+                  <th scope="col" className="px-5 py-3.5 text-center font-semibold text-navy">
+                    Business
+                  </th>
+                  <th scope="col" className="px-5 py-3.5 text-center font-semibold text-navy">
+                    Complete
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {comparisonRows.map((row) => (
+                  <tr
+                    key={row.deliverable}
+                    className="border-b border-mist/70 last:border-0"
+                  >
+                    <td className="px-5 py-3.5 font-medium text-navy">
+                      {row.deliverable}
+                    </td>
+                    <ComparisonCellWrapper value={row.starter} />
+                    <ComparisonCellWrapper value={row.business} />
+                    <ComparisonCellWrapper value={row.complete} />
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-3 text-center text-xs text-slate-400">
+            * Target turnaround — 3 business days after all required files are
+            received, depending on volume and complexity.
+          </p>
+        </div>
+      </section>
+
+      {/* Value section */}
+      <section aria-labelledby="value-heading">
+        <div className="mx-auto max-w-4xl px-4 py-14 md:py-20 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark">
+              {valueSection.eyebrow}
+            </p>
+            <h2
+              id="value-heading"
+              className="mt-4 text-3xl font-bold tracking-tight text-navy md:text-4xl"
+            >
+              {valueSection.title}
+            </h2>
+            <p className="mt-5 text-base leading-relaxed md:text-lg">
+              {valueSection.subtitle}
+            </p>
+          </div>
+          <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+            {valueSection.items.map((item) => (
+              <li
+                key={item.title}
+                className="rounded-xl border border-mist bg-white p-6"
+              >
+                <h3 className="text-base font-semibold text-navy">
+                  {item.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-500">
+                  {item.description}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* Payment + terms + exclusions */}
+      <section aria-label="Payment and terms" className="bg-mist/40">
+        <div className="mx-auto max-w-3xl space-y-6 px-4 py-14 md:py-20 lg:px-8">
+          <div className="rounded-xl border border-mist bg-white p-6 md:p-8">
+            <h2 className="flex items-center gap-2.5 text-lg font-semibold text-navy">
+              <CreditCard
+                className="h-5 w-5 text-slate-400"
+                aria-hidden="true"
+              />
+              {pricingNotes.payment.title}
+            </h2>
+            <p className="mt-4 text-sm leading-relaxed">
+              {pricingNotes.payment.text}
+            </p>
+          </div>
+
+          <div className="rounded-xl border border-mist bg-white p-6 md:p-8">
             <h2 className="text-lg font-semibold text-navy">
               Common terms for every package
             </h2>
@@ -116,8 +270,7 @@ export default function PricingPage() {
             </ul>
           </div>
 
-          {/* Not included */}
-          <div className="mx-auto mt-6 max-w-3xl rounded-xl border border-mist bg-mist/40 p-6 md:p-8">
+          <div className="rounded-xl border border-mist bg-white p-6 md:p-8">
             <h2 className="flex items-center gap-2.5 text-lg font-semibold text-navy">
               <FileQuestion
                 className="h-5 w-5 text-slate-400"
@@ -138,10 +291,51 @@ export default function PricingPage() {
             </ul>
           </div>
 
-          <p className="mt-10 text-center text-sm leading-relaxed text-slate-500">
+          <p className="flex items-start gap-2.5 rounded-xl border border-mist bg-white p-5 text-sm leading-relaxed text-slate-600">
+            <Info
+              className="mt-0.5 h-4 w-4 shrink-0 text-slate-400"
+              aria-hidden="true"
+            />
             Not sure which package fits? Submit a request with your rough
             document count and we will recommend the right fit with your
-            quotation.
+            quotation — or ask for the custom option below.
+          </p>
+        </div>
+      </section>
+
+      {/* Pricing FAQ */}
+      <section aria-labelledby="pricing-faq-heading">
+        <div className="mx-auto max-w-3xl px-4 py-14 md:py-20 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent-dark">
+              {pricingFaq.eyebrow}
+            </p>
+            <h2
+              id="pricing-faq-heading"
+              className="mt-4 text-3xl font-bold tracking-tight text-navy md:text-4xl"
+            >
+              {pricingFaq.title}
+            </h2>
+          </div>
+          <Accordion
+            type="single"
+            collapsible
+            className="mt-10 space-y-3"
+          >
+            {pricingFaq.items.map((item) => (
+              <AccordionItem key={item.question} value={item.question}>
+                <AccordionTrigger>{item.question}</AccordionTrigger>
+                <AccordionContent>{item.answer}</AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <p className="mt-8 text-center">
+            <Link
+              href="/request-audit?package=starter"
+              className={buttonVariants({ variant: "outline" })}
+            >
+              Start with any package — you can adjust later
+            </Link>
           </p>
         </div>
       </section>

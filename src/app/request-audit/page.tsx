@@ -10,7 +10,7 @@ import { isValidPackage, type PackageOption } from "@/lib/validations";
 export const metadata: Metadata = {
   title: "Request an Audit",
   description:
-    "Tell us about your business and the documents you want reviewed. We confirm the scope and send you a quotation — no documents needed at this stage.",
+    "Tell us about your business and the documents you want reviewed. Six short steps — quotation by email within 1 business day. No documents needed at this stage.",
   alternates: { canonical: "/request-audit" },
 };
 
@@ -20,19 +20,16 @@ function FormSkeleton() {
       className="animate-pulse rounded-xl border border-mist bg-white p-6 md:p-8"
       aria-hidden="true"
     >
-      <div className="h-6 w-40 rounded bg-mist" />
+      <div className="mx-auto h-2 w-2/3 rounded-full bg-mist" />
+      <div className="mt-8 h-6 w-40 rounded bg-mist" />
       <div className="mt-8 grid gap-5 sm:grid-cols-2">
         <div className="h-11 rounded-lg bg-mist" />
         <div className="h-11 rounded-lg bg-mist" />
       </div>
       <div className="mt-5 h-11 rounded-lg bg-mist" />
-      <div className="mt-8 h-6 w-32 rounded bg-mist" />
-      <div className="mt-5 grid gap-2 sm:grid-cols-2">
-        <div className="h-14 rounded-lg bg-mist" />
-        <div className="h-14 rounded-lg bg-mist" />
-        <div className="h-14 rounded-lg bg-mist" />
+      <div className="mt-10 flex justify-end">
+        <div className="h-12 w-36 rounded-lg bg-mist" />
       </div>
-      <div className="mt-10 h-12 rounded-lg bg-mist" />
     </div>
   );
 }
@@ -63,10 +60,7 @@ export default function RequestAuditPage({
 }: PageProps<"/request-audit">) {
   return (
     <>
-      <PageHero
-        title={requestAudit.title}
-        intro={requestAudit.intro}
-      />
+      <PageHero title={requestAudit.title} intro={requestAudit.intro} />
 
       <section aria-label="Request form">
         <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:py-16 lg:grid-cols-5 lg:px-8">
