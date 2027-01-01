@@ -32,11 +32,11 @@ DTSTAMP:20270101T090000Z
 DTSTART;TZID=UTC:20270302T090000
 DTEND;TZID=UTC:20270302T093000
 SUMMARY:Renewal: CRM Platform (demo data)
-DESCRIPTION:Illustrative demo renewal. Notice deadline: Feb 02\, 2027 — 30 days before renewal. Source: Order form §3.
+DESCRIPTION:Illustrative demo renewal. Notice deadline: Jan 31\, 2027 — 30 days before renewal. Source: Order form §3.
 BEGIN:VALARM
 TRIGGER:-P14D
 ACTION:DISPLAY
-DESCRIPTION:CRM Platform renewal on Mar 02
+DESCRIPTION:CRM Platform renewal on Mar 02 — cancellation notice due Jan 31
 END:VALARM
 END:VEVENT
 BEGIN:VEVENT
