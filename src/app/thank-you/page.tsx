@@ -15,13 +15,14 @@ export const metadata: Metadata = {
 /** Reads ?ref= — the request's reference number. */
 async function ReferenceBanner({
   searchParams,
+  emailUnavailable,
 }: {
   searchParams: Promise<Record<string, string | string[] | undefined>>;
+  emailUnavailable: boolean;
 }) {
   const params = await searchParams;
   const requested = params.ref;
   const reference = Array.isArray(requested) ? requested[0] : requested;
-  const emailUnavailable = params.email === "unavailable";
 
   return (
     <div className="mt-10 rounded-xl border border-accent-dark/30 bg-accent-light/60 p-6 text-left">
@@ -50,9 +51,12 @@ function ReferenceSkeleton() {
   );
 }
 
-export default function ThankYouPage({
+export default async function ThankYouPage({
   searchParams,
 }: PageProps<"/thank-you">) {
+  const params = await searchParams;
+  const emailUnavailable = params.email === "unavailable";
+
   return (
     <section aria-labelledby="thank-you-heading" className="bg-mist/40">
       <div className="mx-auto max-w-2xl px-4 py-20 text-center md:py-28 lg:px-8">
@@ -72,7 +76,7 @@ export default function ThankYouPage({
         </p>
 
         <Suspense fallback={<ReferenceSkeleton />}>
-          <ReferenceBanner searchParams={searchParams} />
+          <ReferenceBanner searchParams={searchParams} emailUnavailable={emailUnavailable} />
         </Suspense>
 
         <div className="mt-10 rounded-xl border border-mist bg-white p-6 text-left shadow-sm">
