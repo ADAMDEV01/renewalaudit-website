@@ -30,7 +30,7 @@ export const howItWorks = {
         "We confirm the scope, the deliverables, and the price by email — you approve it to begin.",
       youProvide: [
         "Your approval of the quotation",
-        "The 50% deposit (the balance is due on delivery)",
+        "The agreed deposit (the balance is due on delivery)",
       ],
       weDo: [
         "Send a written quotation with exact deliverables and timeline",
@@ -77,8 +77,7 @@ export const howItWorks = {
       {
         question: "When does payment happen?",
         answer:
-          "You pay nothing when submitting the request. After you approve the quotation, a 50% deposit starts the work; the remaining balance is due on delivery of your results. All prices are in USD.",
-        // TODO(owner): confirm deposit/balance terms and accepted payment methods.
+          "You pay nothing when submitting the request. After you approve the written quotation, we send an invoice and confirm the available payment method. The agreed deposit and remaining balance are stated before work begins. All prices are in USD.",
       },
       {
         question: "When does the turnaround start?",
