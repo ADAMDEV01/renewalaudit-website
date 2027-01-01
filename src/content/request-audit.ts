@@ -13,7 +13,7 @@ export const requestAudit = {
   title: "Request an Audit",
   intro: "Share a few details in one short form. No files or payment are needed to submit your request.",
   noUploadsNote:
-    "No documents are needed at this stage. After you approve the quotation, we send you secure upload instructions.",
+    "No documents are needed at this stage. After you approve the quotation, we confirm the file-transfer provider and instructions with you in writing.",
   form: {
     progressLabel: "Request details",
     steps: {
@@ -41,7 +41,7 @@ export const requestAudit = {
       email: {
         label: "Business email",
         placeholder: "you@company.com",
-        reason: "Our main contact channel — your quotation, upload link, and results all arrive here.",
+        reason: "Our main contact channel — your quotation, document-transfer instructions, and results all arrive here.",
       },
       country: {
         label: "Country",
@@ -124,7 +124,7 @@ export const requestAudit = {
       {
         title: "We start the audit",
         description:
-          "You receive secure upload instructions. Your audit is delivered within 3 business days of receiving all files.",
+          "We confirm the file-transfer method before you share documents. The delivery target is 3 business days after all required files are received and confirmed complete.",
       },
     ],
     privacyNote:
