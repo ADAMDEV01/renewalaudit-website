@@ -48,6 +48,11 @@ const REFERENCE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
 const DEDUPE_TTL_SECONDS = 60 * 60; // 1 hour
 const REQUEST_RETENTION_TTL_SECONDS = 60 * 60 * 24 * 365; // 12 months
 
+function remainingRetentionTtl(record: StoredRequest): number {
+  const ageSeconds = Math.floor((Date.now() - Date.parse(record.createdAt)) / 1000);
+  return Math.max(1, REQUEST_RETENTION_TTL_SECONDS - ageSeconds);
+}
+
 const KEY_PREFIX = "renewalaudit:request";
 const DEDUPE_PREFIX = "renewalaudit:dedupe";
 
@@ -181,7 +186,7 @@ export async function markEmailStatus(
       record.emailStatus = emailStatus;
       record.emailError = error;
       record.updatedAt = new Date().toISOString();
-      await redis.set(key, record, { ex: REQUEST_RETENTION_TTL_SECONDS });
+      await redis.set(key, record, { ex: remainingRetentionTtl(record) });
     }
     return;
   }
@@ -212,7 +217,7 @@ export async function updateRequestStatus(
     if (to < from) return false; // no backwards transitions
     record.status = status;
     record.updatedAt = new Date().toISOString();
-    await redis.set(key, record, { ex: REQUEST_RETENTION_TTL_SECONDS });
+    await redis.set(key, record, { ex: remainingRetentionTtl(record) });
     return true;
   }
 
