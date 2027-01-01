@@ -114,7 +114,6 @@ export const requestAudit = {
         title: "We confirm the scope",
         description:
           "We review your request and reply by email with a clear quotation — usually within 1 business day.",
-        // TODO(owner): confirm the 1-business-day response time.
       },
       {
         title: "You approve & pay the deposit",
