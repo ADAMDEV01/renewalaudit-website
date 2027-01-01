@@ -320,7 +320,7 @@ export const samplePreview = {
 export const finalCta = {
   title: "Know What's Coming Before It Renews.",
   subtitle:
-    "Send us your documents and get a clear picture of your commitments — before the next renewal catches you off guard.",
-  buttonLabel: "Request Your Audit",
+    "Start with a free review of up to two documents. See the renewal and pricing issues worth addressing before deciding on a wider audit.",
+  buttonLabel: "Get a Free 2-Document Review",
   href: "/request-audit",
 } as const;
