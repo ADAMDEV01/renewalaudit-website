@@ -105,7 +105,7 @@ export const requestAudit = {
       },
     },
     successNote:
-      "Start with a free review of up to 2 documents. Do not upload confidential files until we send you the agreed secure upload instructions.",
+      "Start with a free review of up to 2 documents. Do not send confidential files until we confirm the file-transfer provider and instructions with you in writing.",
   },
   side: {
     heading: "What happens next",
