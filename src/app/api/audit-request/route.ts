@@ -79,19 +79,17 @@ export async function POST(request: NextRequest) {
   const emailResult = await sendRequestEmails({ ...data, reference });
 
   if (!emailResult.ok) {
-    // Saved, but email failed. Record it and tell the user honestly —
-    // retrying the same form will NOT create a duplicate.
+    // The request is safely stored. Email is optional during the free launch
+    // phase, so do not make the client resubmit an already-saved request.
     await markEmailStatus(reference, "failed", emailResult.error);
-    return NextResponse.json(
-      {
-        message: `Your request was saved with reference ${reference}, but ${emailResult.error.toLowerCase()}`,
-        reference,
-        savedButEmailFailed: true,
-      },
-      { status: 500 },
-    );
+    return NextResponse.json({
+      ok: true,
+      reference,
+      emailSent: false,
+      notice: "Your request is saved. Email confirmation is temporarily unavailable; please keep your reference number and contact us directly if needed.",
+    });
   }
 
   await markEmailStatus(reference, "sent");
-  return NextResponse.json({ ok: true, reference });
+  return NextResponse.json({ ok: true, reference, emailSent: true });
 }
