@@ -12,7 +12,7 @@ export const faq = {
     {
       question: "Do I send documents with my request?",
       answer:
-        "No. The request form only collects company details, a rough document count, and your preferred package — no uploads. Documents are shared only after you approve the quotation and receive secure upload instructions.",
+        "No. The request form only collects company details, a rough document count, and your preferred package — no uploads. Documents are shared only after you approve the quotation and we confirm the file-transfer method and provider with you in writing.",
     },
     {
       question: "How do I share my contracts securely?",
