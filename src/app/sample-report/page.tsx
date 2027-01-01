@@ -257,6 +257,18 @@ export default function SampleReportPage() {
             </div>
           </div>
 
+          <div className="mt-8 rounded-xl border border-accent-dark/25 bg-accent-light/20 p-6">
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent-dark">Price increase check — illustrative example</p>
+            <h3 className="mt-2 text-lg font-semibold text-navy">{sampleReport.reportPreview.priceIncreaseExample.heading}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600">{sampleReport.reportPreview.priceIncreaseExample.text}</p>
+            <p className="mt-3 font-mono text-[11px] text-slate-400">{sampleReport.reportPreview.priceIncreaseExample.source}</p>
+            <div className="mt-5 rounded-lg border border-mist bg-white p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">Ready-to-send negotiation email — example</p>
+              <p className="mt-3 text-sm font-semibold text-navy">Subject: {sampleReport.reportPreview.priceIncreaseExample.emailSubject}</p>
+              <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-slate-600">{sampleReport.reportPreview.priceIncreaseExample.emailBody}</p>
+            </div>
+          </div>
+
           <div className="mt-10 flex flex-col items-start gap-3 rounded-xl border border-mist bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm text-slate-500">
               The full report also contains the prioritized action list and
