@@ -238,7 +238,7 @@ export function AuditRequestForm({ defaultPackage, service }: { defaultPackage?:
         {submitting && <LoaderCircle className="h-4 w-4 animate-spin" aria-hidden="true" />}
         {submitting ? f.submitting : isBeforeYouSign ? "Request Before You Sign review" : "Request your free 2-document review"}
       </Button>
-      <p className="text-center text-xs leading-relaxed text-slate-500">{isBeforeYouSign ? "Commercial terms review only — not legal advice. Do not upload confidential documents until we send the agreed secure upload instructions." : requestAudit.form.successNote}</p>
+      <p className="text-center text-xs leading-relaxed text-slate-500">{isBeforeYouSign ? "Commercial terms review only — not legal advice. Do not share confidential documents until we confirm the file-transfer provider and instructions with you in writing." : requestAudit.form.successNote}</p>
     </form>
   );
 }
