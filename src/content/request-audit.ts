@@ -119,7 +119,7 @@ export const requestAudit = {
       {
         title: "You approve & pay the deposit",
         description:
-          "If the quotation works for you, approve it and pay a 50% deposit to start.",
+          "If the quotation works for you, approve it. We send an invoice and confirm the agreed deposit and payment method before work starts.",
       },
       {
         title: "We start the audit",
