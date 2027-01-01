@@ -27,6 +27,9 @@ export const metadata: Metadata = {
     "contract management",
     "subscription management",
   ],
+  verification: {
+    google: "H8ePDibJc-SOUb5JWjA4HrDQH7ptHrD2FWqaPm4apBM",
+  },
   openGraph: {
     siteName: site.name,
     type: "website",
