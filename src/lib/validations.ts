@@ -20,12 +20,15 @@ export const packageOptions = [
 ] as const;
 
 export const reviewScopes = ["contracts", "subscriptions", "both"] as const;
+export const serviceTypes = ["renewal-audit", "before-you-sign"] as const;
 
 export type DocumentEstimate = (typeof documentEstimates)[number];
 export type PackageOption = (typeof packageOptions)[number];
 export type ReviewScope = (typeof reviewScopes)[number];
+export type ServiceType = (typeof serviceTypes)[number];
 
 export const auditRequestSchema = z.object({
+  serviceType: z.enum(serviceTypes).default("renewal-audit"),
   companyName: z
     .string()
     .trim()
