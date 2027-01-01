@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { auditRequestSchema } from "@/lib/validations";
-import { sendAuditRequestEmail } from "@/lib/email";
+import { sendRequestEmails } from "@/lib/email";
+import { markEmailStatus, saveRequest } from "@/lib/request-store";
 import { checkRateLimit } from "@/lib/rate-limit";
 
 function getClientIp(request: NextRequest): string {
@@ -58,11 +59,39 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  // 5. Send the notification email.
-  const result = await sendAuditRequestEmail(data);
-  if (!result.ok) {
-    return NextResponse.json({ message: result.error }, { status: 500 });
+  // 5. Persist FIRST — the request survives even if email delivery fails.
+  let reference: string;
+  try {
+    const saved = await saveRequest(data);
+    reference = saved.reference;
+  } catch (error) {
+    console.error("Failed to save audit request:", error);
+    return NextResponse.json(
+      {
+        message:
+          "We couldn't save your request. Please try again — or email us directly.",
+      },
+      { status: 500 },
+    );
   }
 
-  return NextResponse.json({ ok: true });
+  // 6. Send the confirmation + internal emails.
+  const emailResult = await sendRequestEmails({ ...data, reference });
+
+  if (!emailResult.ok) {
+    // Saved, but email failed. Record it and tell the user honestly —
+    // retrying the same form will NOT create a duplicate.
+    await markEmailStatus(reference, "failed", emailResult.error);
+    return NextResponse.json(
+      {
+        message: `Your request was saved with reference ${reference}, but ${emailResult.error.toLowerCase()}`,
+        reference,
+        savedButEmailFailed: true,
+      },
+      { status: 500 },
+    );
+  }
+
+  await markEmailStatus(reference, "sent");
+  return NextResponse.json({ ok: true, reference });
 }

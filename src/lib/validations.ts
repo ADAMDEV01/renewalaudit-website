@@ -42,14 +42,15 @@ export const auditRequestSchema = z.object({
     .trim()
     .min(2, "Please enter your country.")
     .max(60, "Please keep your country under 60 characters."),
+  /** Document types to review. */
+  reviewScope: z.enum(reviewScopes, {
+    message: "Please choose what you want reviewed.",
+  }),
   estimatedDocuments: z.enum(documentEstimates, {
     message: "Please choose an estimated document count.",
   }),
   preferredPackage: z.enum(packageOptions, {
     message: "Please choose a package.",
-  }),
-  reviewScope: z.enum(reviewScopes, {
-    message: "Please choose what you want reviewed.",
   }),
   additionalDetails: z
     .string()
@@ -57,6 +58,10 @@ export const auditRequestSchema = z.object({
     .max(2000, "Please keep the details under 2,000 characters.")
     .optional()
     .default(""),
+  /** Required consent to Terms of Service and Privacy Policy. */
+  consent: z.boolean().refine((value) => value === true, {
+    message: "Please accept the Terms of Service and Privacy Policy.",
+  }),
   /**
    * Hidden anti-spam field. The schema accepts any value (so bots see a
    * normal success); the route handler drops requests where it is filled.
@@ -66,6 +71,25 @@ export const auditRequestSchema = z.object({
 
 export type AuditRequestInput = z.infer<typeof auditRequestSchema>;
 
+/** Payload persisted per request (everything except the honeypot). */
+export type AuditRequestData = Omit<AuditRequestInput, "honeypot">;
+
 export function isValidPackage(value: string): value is PackageOption {
   return (packageOptions as readonly string[]).includes(value);
 }
+
+/** Max documents covered by each package. Custom = negotiated scope. */
+export const packageDocumentLimits: Record<PackageOption, number | null> = {
+  starter: 10,
+  business: 25,
+  complete: 50,
+  custom: null,
+};
+
+/** Upper bound of each estimate range. */
+export const estimateUpperBounds: Record<DocumentEstimate, number> = {
+  "up-to-10": 10,
+  "11-25": 25,
+  "26-50": 50,
+  "more-than-50": Number.POSITIVE_INFINITY,
+};
