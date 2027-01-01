@@ -27,15 +27,15 @@ import {
 
 export const hero = {
   eyebrow: "Contract & Subscription Audit",
-  title: "Take Control of Your Recurring Business Costs.",
+  title: "Before you renew: know what to cancel, keep or renegotiate.",
   subtitle:
-    "We review your contracts and subscriptions, identify renewal risks, and organize your upcoming obligations into one clear, actionable report. One-time service, ready-to-use results.",
+    "A practical review of your contracts and subscriptions: spot renewal deadlines, price increases, overlapping tools and unused seats — then decide what to cancel, keep or renegotiate.",
   primaryCta: { label: "Request an Audit", href: "/request-audit" },
   secondaryCta: { label: "View Sample Report", href: "/sample-report" },
   trustPoints: [
-    "One-time service — no software, no accounts",
-    "Every data point source-referenced",
-    "Target turnaround: 3 business days",
+    "Free 2-document review to get started",
+    "Every key finding linked to its source",
+    "Clear actions before your next renewal",
   ],
   highlights: [
     {
