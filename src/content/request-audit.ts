@@ -11,11 +11,11 @@ import type {
 
 export const requestAudit = {
   title: "Request an Audit",
-  intro: "Tell us about your business and the documents you want reviewed. Six short steps — about two minutes.",
+  intro: "Share a few details in one short form. No files or payment are needed to submit your request.",
   noUploadsNote:
     "No documents are needed at this stage. After you approve the quotation, we send you secure upload instructions.",
   form: {
-    progressLabel: "Form progress",
+    progressLabel: "Request details",
     steps: {
       company: "Company",
       scope: "Documents",
@@ -105,7 +105,7 @@ export const requestAudit = {
       },
     },
     successNote:
-      "You'll receive a confirmation email with a reference number right after submitting.",
+      "Start with a free review of up to 2 documents. Do not upload confidential files until we send you the agreed secure upload instructions.",
   },
   side: {
     heading: "What happens next",
