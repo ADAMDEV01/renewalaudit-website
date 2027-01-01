@@ -101,10 +101,10 @@ function buildClientEmailHtml(data: RequestEmailData): string {
 
         <h2 ${STYLES.h2}>What happens next</h2>
         <table ${STYLES.table}>
-          ${step(1, "You receive your quotation", "We review your scope and reply with a clear, fixed quotation — usually within 1 business day.")}
-          ${step(2, "You approve and pay the deposit", "Approve the quotation and pay a 50% deposit so we can begin.")}
-          ${step(3, "You share your documents securely", "We send a document checklist and secure upload instructions.")}
-          ${step(4, "You receive your results", "Target: 3 business days after we receive all required files.")}
+          ${step(1, "We confirm your scope and price", data.serviceType === "before-you-sign" ? "We confirm that the contract fits the $49 standard review scope, or send a revised quotation before work begins." : "We review your scope and reply with a fixed quotation — usually within 1 business day.")}
+          ${step(2, "You approve the quotation", data.serviceType === "before-you-sign" ? "We send the payment instructions and confirm the agreed terms before starting." : "Approve the written quotation and pay the agreed 50% deposit to begin.")}
+          ${step(3, "We agree the document transfer", "We identify the file-transfer provider and instructions in writing before you share any documents. Do not use an unverified link.")}
+          ${step(4, "You receive your results", data.serviceType === "before-you-sign" ? "We deliver the one-page commercial brief within the timeline confirmed for your contract." : "Target: 3 business days after all required files are received and confirmed complete.")}
         </table>
 
         <p ${STYLES.p}>Questions? Just reply to this email.</p>
