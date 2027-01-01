@@ -31,7 +31,7 @@ export const about = {
         "Every audit follows the same five stages:",
       ],
       method: [
-        "Collect — we agree the scope with you and provide a document checklist and secure upload.",
+        "Collect — we agree the scope, provide a document checklist and confirm a file-transfer method with you in writing before you share documents.",
         "Extract — every contract is read for terms, costs, renewal dates, and cancellation notice periods.",
         "Verify — each key data point is checked against its source document and referenced to it.",
         "Flag — potential overlaps, short notice windows, and unconfirmed data are clearly marked.",
@@ -47,7 +47,7 @@ export const about = {
     {
       heading: "Confidentiality",
       paragraphs: [
-        "Your documents are used only to prepare your audit. Access is limited to the person preparing it, files are shared through a secure upload rather than open email attachments, and everything is deleted according to the retention policy in our Privacy Policy. We never ask for logins to your accounts — the documents are enough.",
+        "Your documents are used only to prepare your audit. Before you share files, we confirm the transfer method and provider in writing; do not use an unverified link or send sensitive files before receiving those instructions. We never ask for logins to your accounts — the documents are enough.",
       ],
     },
     {
