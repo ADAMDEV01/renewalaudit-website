@@ -64,7 +64,7 @@ export const sampleReport = {
     columns: ["ID", "Service", "Term", "Cost", "Renews", "Notice By", "Status", "Source"],
     rows: [
       { id: "R-01", service: "Design Tool", term: "Team plan — 12 seats", cost: "$1,680/yr", renews: "Feb 14", noticeBy: "Jan 30", status: "Review", source: "Contract, p. 4" },
-      { id: "R-02", service: "CRM Platform", term: "Growth plan — 10 seats", cost: "$2,400/yr", renews: "Mar 02", noticeBy: "Feb 02", status: "Tracked", source: "Order form §3" },
+      { id: "R-02", service: "CRM Platform", term: "Growth plan — 10 seats", cost: "$2,400/yr", renews: "Mar 02", noticeBy: "Jan 31", status: "Tracked", source: "Order form §3" },
       { id: "R-03", service: "Cloud Service", term: "Storage & compute", cost: "$3,600/yr", renews: "Mar 18", noticeBy: "Mar 03", status: "Verify", source: "Invoice #1182" },
       { id: "R-04", service: "Team Messaging App", term: "Business plan", cost: "$1,200/yr", renews: "Mar 27", noticeBy: "Mar 12", status: "Tracked", source: "Contract, p. 2" },
       { id: "R-05", service: "E-signature Tool", term: "Standard plan", cost: "$660/yr", renews: "May 09", noticeBy: "Apr 24", status: "Confirmed", source: "Contract, p. 3" },
