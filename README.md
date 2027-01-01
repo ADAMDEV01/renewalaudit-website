@@ -3,12 +3,12 @@
 > **Know What You're Paying For. Never Miss a Renewal.**
 
 Marketing site for **RenewalAudit**, a one-time contract & subscription audit
-service. Premium-minimal B2B design. No database, no auth, no dashboard —
-just a fast static site with one form endpoint.
+service. Premium-minimal B2B design. No auth, no public dashboard — a fast
+site with one form endpoint that stores requests before emailing them.
 
 **Stack:** Next.js (App Router) · TypeScript · Tailwind CSS v4 · Radix UI
 (shadcn-style components) · Lucide icons · React Hook Form + Zod · Resend ·
-Vercel.
+Upstash Redis · Vercel.
 
 ---
 
@@ -32,16 +32,17 @@ Copy `.env.example` to `.env.local` and fill in what you need:
 
 | Variable | Required | Purpose |
 | --- | --- | --- |
-| `RESEND_API_KEY` | for the form | Resend API key (email delivery) |
-| `CONTACT_TO_EMAIL` | for the form | Inbox that receives audit requests |
-| `CONTACT_FROM_EMAIL` | for the form | Verified sender, e.g. `RenewalAudit <requests@yourdomain.com>` |
-| `UPSTASH_REDIS_REST_URL` | recommended | Serverless rate limiting (Upstash Redis) |
-| `UPSTASH_REDIS_REST_TOKEN` | recommended | Serverless rate limiting (Upstash Redis) |
+| `RESEND_API_KEY` | for emails | Resend API key (email delivery) |
+| `CONTACT_TO_EMAIL` | for emails | Inbox receiving internal notifications |
+| `CONTACT_FROM_EMAIL` | for emails | Verified sender, e.g. `RenewalAudit <requests@yourdomain.com>` |
+| `UPSTASH_REDIS_REST_URL` | production | Request storage + rate limiting (Upstash Redis) |
+| `UPSTASH_REDIS_REST_TOKEN` | production | Request storage + rate limiting (Upstash Redis) |
 | `NEXT_PUBLIC_SITE_URL` | recommended | Absolute URL for sitemap/robots/OG tags |
+| `RESEND_BASE_URL` | testing only | Point the Resend SDK at a mock server locally |
 
-Without the Resend variables the site still builds and runs — submitting the
-form shows a clear "email delivery is not configured" error instead of
-silently failing.
+Without the Resend variables the site still builds and runs — submissions
+are saved with a reference number and the user sees a clear "saved, email
+failed" error instead of a false success.
 
 ## Scripts
 
@@ -59,24 +60,28 @@ silently failing.
 src/
   app/                  # one folder per route + api/audit-request/route.ts
     layout.tsx          # navbar + footer + Inter + metadata
-    page.tsx            # homepage (8 sections in order)
+    page.tsx            # homepage (hero dashboard, risk, services, previews)
     how-it-works/  pricing/  sample-report/  about/  faq/
-    request-audit/      # form page (Suspense for ?package= prefill)
-    thank-you/          # noindex
-    privacy/  terms/     # legal drafts (marked "pending review")
-    api/audit-request/  # POST endpoint: honeypot + rate limit + Resend
+    request-audit/      # multi-step form (Suspense for ?package= prefill)
+    thank-you/          # noindex, shows reference number (?ref=)
+    privacy/  terms/    # legal drafts (marked "pending review")
+    api/audit-request/  # POST: honeypot + rate limit + save-first + Resend
     sitemap.ts  robots.ts  opengraph-image.tsx  icon.svg
+    loading.tsx  error.tsx  not-found.tsx
   components/
     layout/             # navbar, footer
-    home/               # hero, problem, services, deliverables, process,
+    home/               # hero, hero-dashboard, problem, risk, services,
+                        # deliverables-preview, why-us, security, process,
                         # sample-preview, pricing-preview, faq-preview, final-cta
-    forms/              # audit-request-form (RHF + Zod)
-    mockups/            # spreadsheet / calendar / report HTML-CSS mockups
-    site/               # logo, section-heading, page-hero, cta-banner
+    forms/              # audit-request-form (6 steps, RHF + Zod)
+    mockups/            # spreadsheet / calendar / report mockups
+    site/               # logo, section-heading, page-hero, cta-banner,
+                        # process-timeline, json-ld
     ui/                 # button, card, accordion, input, textarea, label,
                         # radio-group, badge
   content/              # ALL copy, prices, brand, packages (typed files)
-  lib/                  # validations (shared Zod), email, rate-limit, site, utils
+  lib/                  # validations (shared Zod), email, request-store,
+                        # rate-limit, site, utils
 scripts/
   generate-samples.mjs  # demo XLSX + PDF generator
 public/
@@ -86,15 +91,41 @@ public/
 
 ## How the request form works
 
-1. The client form validates with the **same Zod schema** used on the server
-   (`src/lib/validations.ts`).
+1. The client is a **multi-step form** (company → documents → count → package
+   → details → review) with a progress indicator, per-step validation, kept
+   answers when going back, package suggestions, conflict warnings, a
+   review summary with the price, and a required consent checkbox.
 2. `POST /api/audit-request`:
    - rate-limits by IP (Upstash Redis when configured, in-memory fallback in dev),
-   - validates the payload again server-side,
+   - re-validates with the **same Zod schema** as the client,
    - drops bot submissions silently via a honeypot field,
-   - emails the request via Resend (`reply-to` = the requester).
-3. The user is redirected to `/thank-you` **only after a successful send** —
-   loading and error states are handled inline.
+   - **saves the request first** (Upstash Redis, in-memory fallback in dev)
+     with a unique reference number (`RA-XXXXXX`) and a status field
+     (`New / Quoted / Approved / In Review / Delivered`),
+   - then sends two emails via Resend: a designed confirmation to the
+     client, and an internal notification to `CONTACT_TO_EMAIL`
+     (Reply-To = the client's email).
+3. Retries are idempotent: identical payloads within one hour return the
+   **same reference** — no duplicate records. If saving succeeds but email
+   fails, the status records it, the error says so, and the user can retry.
+4. The user is redirected to `/thank-you?ref=RA-XXXXXX` **only after a
+   successful send** — loading and error states are handled inline.
+
+Status values are managed in `src/lib/request-store.ts`
+(`updateRequestStatus` is ready for a future internal dashboard — no
+dashboard is built yet, by design).
+
+## Launch checklist
+
+- [ ] Set real `RESEND_API_KEY`, `CONTACT_FROM_EMAIL` (verified sender),
+      and confirm `CONTACT_TO_EMAIL`
+- [ ] Create Upstash Redis and set both `UPSTASH_*` variables
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to the production domain
+- [ ] Replace the placeholder contact email in `src/content/site.ts`
+- [ ] Decide all `TODO(owner)` business points (see below)
+- [ ] Have Privacy Policy + Terms reviewed before launch
+- [ ] Import the repo in Vercel, add env vars, deploy
+- [ ] Commit `package-lock.json` (not transferable via the GitHub API)
 
 ## Deploying to Vercel
 
@@ -111,12 +142,13 @@ public/
 - **Brand name** — "RenewalAudit" is a temporary name.
 - **Contact email** — `hello@renewalaudit.com` is a placeholder
   (`src/content/site.ts`).
-- **Pricing shared terms** — document counting, accepted files, and
-  complexity-fee rules are draft defaults (`src/content/pricing.ts`).
-- **Response time** — "1–2 business days" wording (`src/content/request-audit.ts`).
+- **Pricing shared terms** — document counting, accepted files, deposit
+  and complexity-fee rules are draft defaults (`src/content/pricing.ts`).
+- **Response time** — "1 business day" wording (`src/content/request-audit.ts`).
 - **Legal** — Privacy Policy and Terms are drafts and need review
   (entity details, retention periods, payment terms, governing law).
 - **Language policy** — "English contracts only" wording in the FAQ.
-- **NDA policy** — decide whether to offer NDAs (see FAQ TODO).
+- **NDA policy** — decide whether to offer NDAs.
+- **Company story** — add real background to the About page.
 
 Search the codebase for `TODO(owner)` to find each decision point.
