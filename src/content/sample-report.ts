@@ -98,7 +98,7 @@ export const sampleReport = {
       text: "The previous invoice shows $2,400/year. The renewal quote lists $2,760/year — an increase of $360 (15%). Confirm whether the new rate is contractually permitted before renewal.",
       source: "Previous invoice #1041 + renewal quote — illustrative demo",
       emailSubject: "Request to review the proposed renewal price",
-      emailBody: "Hello,\\n\\nWe are reviewing the upcoming renewal and noticed the annual price has increased from $2,400 to $2,760. Before confirming renewal, could you share the basis for this 15% increase and whether you can maintain the previous rate or offer a more suitable tier?\\n\\nThank you.",
+      emailBody: "Hello,\n\nWe are reviewing the upcoming renewal and noticed the annual price has increased from $2,400 to $2,760. Before confirming renewal, could you share the basis for this 15% increase and whether you can maintain the previous rate or offer a more suitable tier?\n\nThank you.",
     },
     clauseExample: {
       eyebrow: "How a clause becomes an action",
