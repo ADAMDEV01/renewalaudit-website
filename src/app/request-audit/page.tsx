@@ -10,7 +10,7 @@ import { isValidPackage, type PackageOption } from "@/lib/validations";
 export const metadata: Metadata = {
   title: "Request an Audit",
   description:
-    "Tell us about your business and the documents you want reviewed. Six short steps — quotation by email within 1 business day. No documents needed at this stage.",
+    "Request a contract or subscription review. Tell us about your business in one short form; no documents or payment are needed to submit. Receive a fixed quotation by email.",
   alternates: { canonical: "/request-audit" },
 };
 
@@ -50,7 +50,11 @@ async function PrefilledForm({
   const defaultPackage: PackageOption | undefined =
     raw && isValidPackage(raw) ? raw : undefined;
   const serviceParam = params.service;
-  const service = (Array.isArray(serviceParam) ? serviceParam[0] : serviceParam) === "before-you-sign" ? "before-you-sign" : undefined;
+  const service =
+    (Array.isArray(serviceParam) ? serviceParam[0] : serviceParam) ===
+    "before-you-sign"
+      ? "before-you-sign"
+      : undefined;
 
   return <AuditRequestForm defaultPackage={defaultPackage} service={service} />;
 }
