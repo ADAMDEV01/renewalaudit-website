@@ -128,8 +128,11 @@ export function AuditRequestForm({ defaultPackage, service }: { defaultPackage?:
         body: JSON.stringify({ ...values, serviceType: isBeforeYouSign ? "before-you-sign" : "renewal-audit" }),
       });
       if (response.ok) {
-        const data = (await response.json().catch(() => null)) as { reference?: string } | null;
-        router.push(data?.reference ? `/thank-you?ref=${encodeURIComponent(data.reference)}` : "/thank-you");
+        const data = (await response.json().catch(() => null)) as { reference?: string; emailSent?: boolean } | null;
+        const params = new URLSearchParams();
+        if (data?.reference) params.set("ref", data.reference);
+        if (data?.emailSent === false) params.set("email", "unavailable");
+        router.push(params.size ? `/thank-you?${params.toString()}` : "/thank-you");
         return;
       }
       let message = "Something went wrong. Please try again.";
