@@ -1,5 +1,6 @@
 import { Hero } from "@/components/home/hero";
 import { BeforeYouSignPreview } from "@/components/home/before-you-sign-preview";
+import { FreeChecklistPreview } from "@/components/home/free-checklist-preview";
 import { Problem } from "@/components/home/problem";
 import { Risk } from "@/components/home/risk";
 import { Services } from "@/components/home/services";
@@ -47,6 +48,7 @@ export default function Home() {
       <JsonLd data={serviceSchema} />
       <Hero />
       <BeforeYouSignPreview />
+      <FreeChecklistPreview />
       <Problem />
       <Risk />
       <Services />
