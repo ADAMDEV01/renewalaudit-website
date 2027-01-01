@@ -147,6 +147,11 @@ export function AuditRequestForm({ defaultPackage }: { defaultPackage?: PackageO
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-8" aria-label="Audit request form">
+      <div className="rounded-xl border border-accent-dark/25 bg-accent-light/20 p-4">
+        <p className="text-sm font-semibold text-navy">Start with a free review of up to 2 documents.</p>
+        <p className="mt-1 text-sm leading-relaxed text-slate-600">Choose a package only to indicate the wider review you may need. The first two documents are reviewed free, and no payment is taken when you submit this request.</p>
+      </div>
+
       <div className="hidden" aria-hidden="true">
         <label htmlFor="company_website">Company website</label>
         <Input id="company_website" tabIndex={-1} autoComplete="off" {...register("honeypot")} />
