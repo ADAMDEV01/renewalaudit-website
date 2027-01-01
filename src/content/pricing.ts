@@ -106,7 +106,7 @@ export const pricingNotes = {
   notIncluded: [
     "Legal advice",
     "Cancelling subscriptions on your behalf",
-    "Vendor negotiation",
+    "Negotiating or contacting vendors on your behalf",
   ],
   payment: {
     // TODO(owner): confirm deposit percentage, balance timing, and payment methods.
