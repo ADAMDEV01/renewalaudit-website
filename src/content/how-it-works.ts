@@ -93,7 +93,7 @@ export const howItWorks = {
       {
         question: "How are my files handled?",
         answer:
-          "You share files through a secure upload link after approval — never as open email attachments. Access is limited to the person preparing your audit, and documents are deleted according to our retention policy after delivery.",
+          "We agree the file-transfer method and identify the provider before you share files. Do not send sensitive documents through an unverified link. Our target is to delete working copies within 30 days after delivery, subject to applicable retention requirements.",
       },
       {
         question: "What exactly do I receive?",
