@@ -53,7 +53,7 @@ export const sampleReport = {
     columns: ["Service", "Renewal Date", "Notice By", "Status"],
     rows: [
       { service: "Design Tool", renewalDate: "Feb 14", noticeBy: "Jan 30", status: "Review" },
-      { service: "CRM Platform", renewalDate: "Mar 02", noticeBy: "Feb 02", status: "Tracked" },
+      { service: "CRM Platform", renewalDate: "Mar 02", noticeBy: "Jan 31", status: "Tracked" },
       { service: "Cloud Service", renewalDate: "Mar 18", noticeBy: "Mar 03", status: "Verify" },
       { service: "Team Messaging App", renewalDate: "Mar 27", noticeBy: "Mar 12", status: "Tracked" },
     ] as { service: string; renewalDate: string; noticeBy: string; status: RenewalStatus }[],
@@ -93,6 +93,13 @@ export const sampleReport = {
         flag: "medium",
       },
     ],
+    priceIncreaseExample: {
+      heading: "Price increase detected — CRM Platform",
+      text: "The previous invoice shows $2,400/year. The renewal quote lists $2,760/year — an increase of $360 (15%). Confirm whether the new rate is contractually permitted before renewal.",
+      source: "Previous invoice #1041 + renewal quote — illustrative demo",
+      emailSubject: "Request to review the proposed renewal price",
+      emailBody: "Hello,\\n\\nWe are reviewing the upcoming renewal and noticed the annual price has increased from $2,400 to $2,760. Before confirming renewal, could you share the basis for this 15% increase and whether you can maintain the previous rate or offer a more suitable tier?\\n\\nThank you.",
+    },
     clauseExample: {
       eyebrow: "How a clause becomes an action",
       clauseLabel: "The contract clause (demo clause)",
