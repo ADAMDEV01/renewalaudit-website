@@ -10,10 +10,13 @@ import {
   Layers,
   ListChecks,
   ListOrdered,
+  Lock,
   RefreshCw,
   SearchCheck,
+  ShieldCheck,
   Table,
   TrendingUp,
+  UserX,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,9 +29,14 @@ export const hero = {
   eyebrow: "Contract & Subscription Audit",
   title: "Take Control of Your Recurring Business Costs.",
   subtitle:
-    "We review your contracts and subscriptions, identify renewal risks, and organize your upcoming obligations into one clear, actionable report.",
+    "We review your contracts and subscriptions, identify renewal risks, and organize your upcoming obligations into one clear, actionable report. One-time service, ready-to-use results.",
   primaryCta: { label: "Request an Audit", href: "/request-audit" },
   secondaryCta: { label: "View Sample Report", href: "/sample-report" },
+  trustPoints: [
+    "One-time service — no software, no accounts",
+    "Every data point source-referenced",
+    "Target turnaround: 3 business days",
+  ],
   highlights: [
     {
       icon: FileSearch,
@@ -87,6 +95,51 @@ export const problem = {
   ] satisfies ProblemCard[],
 } as const;
 
+export const risk = {
+  eyebrow: "The Cost of Not Knowing",
+  title: "What You Risk by Not Reviewing",
+  subtitle:
+    "None of this shows up as a single large bill — it adds up quietly, one renewal at a time.",
+  items: [
+    {
+      icon: Lock,
+      title: "Locked into another term",
+      description:
+        "A missed notice window commits you to another full period — at the same or a higher price.",
+    },
+    {
+      icon: RefreshCw,
+      title: "Renewed on old terms",
+      description:
+        "Auto-renewals keep the terms you signed years ago, even when your needs have changed.",
+    },
+    {
+      icon: Copy,
+      title: "Paying twice for the same job",
+      description:
+        "Overlapping tools and licenses renew unnoticed because no one compares them side by side.",
+    },
+    {
+      icon: UserX,
+      title: "Unused seats renewing anyway",
+      description:
+        "Teams change, but plans don't — unused seats keep billing until someone notices.",
+    },
+    {
+      icon: AlarmClockOff,
+      title: "Decisions made under pressure",
+      description:
+        "A renewal deadline tomorrow forces rushed choices instead of planned ones.",
+    },
+    {
+      icon: Table,
+      title: "No reliable numbers for budgeting",
+      description:
+        "When recurring costs are scattered, budget planning runs on stale assumptions.",
+    },
+  ],
+} as const;
+
 export const services = {
   eyebrow: "What We Do",
   title: "One Review. A Clearer Picture of Your Business Commitments.",
@@ -98,74 +151,130 @@ export const services = {
       title: "Contract Inventory",
       description:
         "We collect and organize your contracts, subscriptions, costs, and renewal terms into a single, structured register.",
+      result:
+        "You receive a consolidated register — vendor, service, cost, term, and renewal date for every document.",
     },
     {
       icon: CalendarClock,
       title: "Renewal Risk Review",
       description:
         "We identify upcoming renewal dates and the cancellation notice deadlines that come before them.",
+      result:
+        "You receive a dated list of renewal and cancellation deadlines — each with its source reference.",
     },
     {
       icon: SearchCheck,
       title: "Subscription Review",
       description:
         "We flag potentially overlapping services and licenses that need usage verification.",
+      result:
+        "You receive flagged potential overlaps and unused seats, marked for your verification.",
     },
     {
       icon: ListChecks,
       title: "Action Calendar",
       description:
         "We organize key deadlines and recommended next steps into one prioritized plan.",
+      result:
+        "You receive a prioritized action list and a calendar file you can import and work from.",
     },
   ],
 } as const;
 
-export const deliverables = {
+export const deliverablesPreview = {
   eyebrow: "Deliverables",
-  title: "What You Receive",
+  title: "Files You Can Actually Use",
   subtitle:
-    "A ready-to-use set of files. No software to install, no accounts to manage.",
+    "No dashboard to log into. You receive a report, a spreadsheet, and a calendar — ready to open, share, and act on.",
   items: [
     {
+      kind: "pdf" as const,
+      title: "Audit Report (PDF)",
+      description:
+        "A shareable summary of findings, deadlines, and recommended actions — written for busy owners and managers.",
+    },
+    {
+      kind: "xlsx" as const,
+      title: "Contract Register (Excel)",
+      description:
+        "Your working file — every contract with cost, term, renewal date, notice deadline, and source reference.",
+    },
+    {
+      kind: "ics" as const,
+      title: "Renewal Calendar (.ics)",
+      description:
+        "Deadlines where you already work — import once and see every renewal and notice date in your calendar.",
+    },
+  ],
+  ctaLabel: "Take the sample report tour",
+  href: "/sample-report",
+} as const;
+
+export const whyUs = {
+  eyebrow: "Why RenewalAudit",
+  title: "A Focused Review — Not Another Tool to Manage",
+  subtitle:
+    "Software tells you what you already know. A document review tells you what you signed — and what to do about it.",
+  items: [
+    {
+      icon: BookMarked,
+      title: "Source-referenced results",
+      description:
+        "Every key data point cites the contract or invoice it came from — you can verify anything in seconds.",
+    },
+    {
+      icon: SearchCheck,
+      title: "Unconfirmed data is marked",
+      description:
+        "Anything we could not confirm is clearly flagged, so you always know what needs your check.",
+    },
+    {
       icon: Table,
-      title: "Consolidated Contract Register",
+      title: "Files, not software",
       description:
-        "Every contract and subscription in one structured spreadsheet.",
-    },
-    {
-      icon: CalendarClock,
-      title: "Renewal & Cancellation Deadline Report",
-      description: "Renewal dates and notice deadlines in one clear document.",
-    },
-    {
-      icon: Copy,
-      title: "Potential Duplicate Subscription Review",
-      description: "Services that may overlap, marked for your verification.",
-    },
-    {
-      icon: CalendarRange,
-      title: "Upcoming Renewal Calendar",
-      description:
-        "A calendar file you can import into the tools you already use.",
+        "You get a PDF, a spreadsheet, and a calendar file. Nothing to install, nothing to maintain.",
     },
     {
       icon: ListOrdered,
-      title: "Prioritized Action List",
+      title: "One-time, fixed scope",
       description:
-        "What to confirm, cancel, or renegotiate — sorted by urgency.",
-    },
-    {
-      icon: BookMarked,
-      title: "Source References",
-      description:
-        "Key data points traced back to the contract or invoice they came from.",
+        "You know the price, the document limit, and the exact deliverables before we start.",
     },
   ],
-  proofNote:
-    "Every key data point links to its source in the contract or invoice. Anything we could not confirm is clearly marked as unconfirmed — you always know what is verified and what needs your check.",
-  packageNote:
-    "Deliverables vary by package — see Pricing for what is included in each.",
-  sampleLink: { label: "See the full sample report", href: "/sample-report" },
+} as const;
+
+export const security = {
+  eyebrow: "Security & Privacy",
+  title: "Your Documents Stay Yours",
+  subtitle:
+    "How we handle your documents — stated as practices, not promises:",
+  items: [
+    {
+      icon: Lock,
+      title: "Secure upload, only after agreement",
+      description:
+        "You share documents through a secure upload link we send after the quotation is approved — never by open email attachments.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Access limited to your auditor",
+      description:
+        "Only the person preparing your audit works with your files. We never ask for account logins or passwords.",
+    },
+    {
+      icon: CalendarRange,
+      title: "Deletion after delivery",
+      description:
+        "Documents are deleted according to the retention policy in our Privacy Policy after your results are delivered.",
+    },
+    {
+      icon: Files,
+      title: "No selling, no reuse",
+      description:
+        "Your documents are used only to prepare your audit. We do not sell data or reuse your documents for any other purpose.",
+    },
+  ],
+  policyLink: { label: "Read the full Privacy Policy", href: "/privacy" },
 } as const;
 
 export const process = {
