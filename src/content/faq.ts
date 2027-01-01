@@ -48,7 +48,6 @@ export const faq = {
       question: "Do you work with international clients?",
       answer:
         "Yes, we work with clients worldwide. We currently review contracts written in English. Prices are in USD and all communication is by email.",
-      // TODO(owner): confirm language support policy.
     },
     {
       question: "When does the turnaround clock start?",
@@ -59,7 +58,6 @@ export const faq = {
       question: "How do I pay?",
       answer:
         "After you approve the written quotation, we send an invoice and confirm the available payment method before work begins. The agreed deposit and remaining balance are stated in that quotation. All prices are one-time and in USD — no subscriptions.",
-      // TODO(owner): confirm accepted payment methods.
     },
     {
       question: "Are there extra fees?",
