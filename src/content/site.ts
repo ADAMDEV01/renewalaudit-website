@@ -16,6 +16,7 @@ export const site = {
 } as const;
 
 export const navLinks = [
+  { label: "Before You Sign", href: "/before-you-sign" },
   { label: "How It Works", href: "/how-it-works" },
   { label: "Pricing", href: "/pricing" },
   { label: "Sample Report", href: "/sample-report" },
@@ -28,6 +29,7 @@ export const footerNav = {
     { label: "FAQ", href: "/faq" },
   ],
   services: [
+    { label: "Before You Sign", href: "/before-you-sign" },
     { label: "How It Works", href: "/how-it-works" },
     { label: "Pricing", href: "/pricing" },
     { label: "Sample Report", href: "/sample-report" },
